@@ -1,0 +1,28 @@
+// src/shared/site.ts
+// Назва, контакти й навігація сайту. Контакти — зі старого сайту projectcamp.fun.
+export const SITE = {
+  name: 'Проєкт Табір',
+  tagline: 'Табір для всіх дітей',
+  phone: '+380731102440',
+  phoneLabel: '+380 73 110 24 40',
+  telegram: 'https://t.me/project0_0campp',
+  instagram: 'https://www.instagram.com/project0_0camp/',
+  tiktok: 'https://www.tiktok.com/@project0_0camp',
+  hours: 'щодня 9:00–20:00',
+};
+
+export const NAV = [
+  { href: '/#obraty', label: 'Обрати табір' },
+  { href: '/lokatsii', label: 'Локації' },
+  { href: '/prohrama', label: 'Програма' },
+  { href: '/oplata-i-transfer', label: 'Оплата і трансфер' },
+  { href: '/pytannia', label: 'Питання' },
+  { href: '/pro-nas', label: 'Про нас' },
+];
+
+export const FOOTER_NAV = [
+  ...NAV,
+  { href: '/komanda', label: 'Команда' },
+  { href: '/dostupnist', label: 'Доступність' },
+  { href: '/yak-zabroniuvaty', label: 'Як забронювати' },
+];

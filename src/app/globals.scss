@@ -1,0 +1,62 @@
+// src/app/globals.scss
+// Токени сайту. Тло — ранковий туман над полониною, текст — темна смерека; яскравий колір мають лише 3D-сцени.
+:root {
+  --ground: #edf2ec;
+  --surface: #ffffff;
+  --ink: #15231c;
+  --spruce: #1f5a3e;
+  --muted: #52635a;
+  --line: #d3ddd4;
+  --line-strong: #9fb0a4;
+  --alert: #b42318;
+  --page: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 350;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+a {
+  color: var(--spruce);
+}
+
+:focus-visible {
+  outline: 3px solid var(--spruce);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,438 @@
+[
+  {
+    "id": "kryvopilska-khyzha-2027-01-04",
+    "location": "kryvopilska-khyzha",
+    "name": "Зимова зміна",
+    "start": "2027-01-04",
+    "end": "2027-01-10",
+    "ages": {
+      "min": 13,
+      "max": 17
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "site",
+    "siteName": "Зимовий Патмос"
+  },
+  {
+    "id": "bilyi-kin-2027-03-22",
+    "location": "bilyi-kin",
+    "name": "Весняна зміна",
+    "start": "2027-03-22",
+    "end": "2027-03-28",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 100,
+    "source": "demo"
+  },
+  {
+    "id": "bilyi-kin-2027-06-07",
+    "location": "bilyi-kin",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-07",
+    "end": "2027-06-13",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 100,
+    "source": "demo"
+  },
+  {
+    "id": "bilyi-kin-2027-07-05",
+    "location": "bilyi-kin",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 100,
+    "source": "demo"
+  },
+  {
+    "id": "bilyi-kin-2027-08-02",
+    "location": "bilyi-kin",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-02",
+    "end": "2027-08-08",
+    "ages": {
+      "min": 9,
+      "max": 16
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 100,
+    "source": "demo"
+  },
+  {
+    "id": "halytske-podviria-2027-06-14",
+    "location": "halytske-podviria",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-14",
+    "end": "2027-06-20",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 68,
+    "source": "demo"
+  },
+  {
+    "id": "halytske-podviria-2027-07-12",
+    "location": "halytske-podviria",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-12",
+    "end": "2027-07-18",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 68,
+    "source": "demo"
+  },
+  {
+    "id": "halytske-podviria-2027-08-09",
+    "location": "halytske-podviria",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-09",
+    "end": "2027-08-15",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 68,
+    "source": "demo"
+  },
+  {
+    "id": "smerekova-khata-2027-03-29",
+    "location": "smerekova-khata",
+    "name": "Весняна зміна",
+    "start": "2027-03-29",
+    "end": "2027-04-04",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 90,
+    "source": "demo"
+  },
+  {
+    "id": "smerekova-khata-2027-06-21",
+    "location": "smerekova-khata",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-21",
+    "end": "2027-06-27",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 90,
+    "source": "demo"
+  },
+  {
+    "id": "smerekova-khata-2027-07-19",
+    "location": "smerekova-khata",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-19",
+    "end": "2027-07-25",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 90,
+    "source": "demo"
+  },
+  {
+    "id": "kryvopilska-khyzha-2027-06-28",
+    "location": "kryvopilska-khyzha",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-28",
+    "end": "2027-07-04",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kryvopilska-khyzha-2027-08-16",
+    "location": "kryvopilska-khyzha",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-16",
+    "end": "2027-08-22",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kolyba-2027-06-07",
+    "location": "kolyba",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-07",
+    "end": "2027-06-13",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kolyba-2027-07-05",
+    "location": "kolyba",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kolyba-2027-08-02",
+    "location": "kolyba",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-02",
+    "end": "2027-08-08",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "prypochivok-2027-06-14",
+    "location": "prypochivok",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-14",
+    "end": "2027-06-20",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "prypochivok-2027-07-12",
+    "location": "prypochivok",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-12",
+    "end": "2027-07-18",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "prypochivok-2027-08-09",
+    "location": "prypochivok",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-09",
+    "end": "2027-08-15",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kychera-2027-03-22",
+    "location": "kychera",
+    "name": "Весняна зміна",
+    "start": "2027-03-22",
+    "end": "2027-03-28",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kychera-2027-06-21",
+    "location": "kychera",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-21",
+    "end": "2027-06-27",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kychera-2027-07-19",
+    "location": "kychera",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-19",
+    "end": "2027-07-25",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "kychera-2027-08-16",
+    "location": "kychera",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-16",
+    "end": "2027-08-22",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 70,
+    "source": "demo"
+  },
+  {
+    "id": "cheremosh-2027-06-28",
+    "location": "cheremosh",
+    "name": "Літня зміна, червень",
+    "start": "2027-06-28",
+    "end": "2027-07-04",
+    "ages": {
+      "min": 9,
+      "max": 12
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 110,
+    "source": "demo"
+  },
+  {
+    "id": "cheremosh-2027-07-26",
+    "location": "cheremosh",
+    "name": "Літня зміна, липень",
+    "start": "2027-07-26",
+    "end": "2027-08-01",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 110,
+    "source": "demo"
+  },
+  {
+    "id": "cheremosh-2027-08-23",
+    "location": "cheremosh",
+    "name": "Літня зміна, серпень",
+    "start": "2027-08-23",
+    "end": "2027-08-29",
+    "ages": {
+      "min": 9,
+      "max": 16
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 110,
+    "source": "demo"
+  },
+  {
+    "id": "polonyna-2027-07-05",
+    "location": "polonyna",
+    "name": "Наметова зміна, липень",
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 36,
+    "source": "demo"
+  },
+  {
+    "id": "polonyna-2027-07-26",
+    "location": "polonyna",
+    "name": "Наметова зміна, кінець липня",
+    "start": "2027-07-26",
+    "end": "2027-08-01",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 36,
+    "source": "demo"
+  },
+  {
+    "id": "polonyna-2027-08-09",
+    "location": "polonyna",
+    "name": "Наметова зміна, серпень",
+    "start": "2027-08-09",
+    "end": "2027-08-15",
+    "ages": {
+      "min": 13,
+      "max": 18
+    },
+    "price": 21000,
+    "deposit": 4000,
+    "capacity": 36,
+    "source": "demo"
+  }
+]

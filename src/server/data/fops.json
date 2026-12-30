@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fop-bilyi-kin",
+    "location": "bilyi-kin",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Білий кінь» ще не надані"
+  },
+  {
+    "id": "fop-halytske-podviria",
+    "location": "halytske-podviria",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Галицьке подвір'я» ще не надані"
+  },
+  {
+    "id": "fop-smerekova-khata",
+    "location": "smerekova-khata",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Смерекова хата» ще не надані"
+  },
+  {
+    "id": "fop-kryvopilska-khyzha",
+    "location": "kryvopilska-khyzha",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Кривопільська хижа» ще не надані"
+  },
+  {
+    "id": "fop-kolyba",
+    "location": "kolyba",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Колиба» ще не надані"
+  },
+  {
+    "id": "fop-prypochivok",
+    "location": "prypochivok",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Припочівок» ще не надані"
+  },
+  {
+    "id": "fop-kychera",
+    "location": "kychera",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Кичера» ще не надані"
+  },
+  {
+    "id": "fop-cheremosh",
+    "location": "cheremosh",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Черемош» ще не надані"
+  },
+  {
+    "id": "fop-polonyna",
+    "location": "polonyna",
+    "name": null,
+    "ipn": null,
+    "iban": null,
+    "bank": null,
+    "taxGroup": null,
+    "status": "placeholder",
+    "note": "Реквізити ФОПа локації «Полонина» ще не надані"
+  }
+]

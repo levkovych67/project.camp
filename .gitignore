@@ -1,0 +1,7 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+# Заявки з форми бронювання (локальне сховище MVP) — не в git
+var/*.json

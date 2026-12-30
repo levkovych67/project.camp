@@ -1,0 +1,260 @@
+// src/widgets/ValueHeroes/ValueHeroes.module.scss
+// Стек блоків цінностей. Текст стоїть просто на тлі сторінки, кольорове поле має лише сцена:
+// уся сміливість блоку — у 3D-моделі, решта тиха.
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(28px, 4vw, 56px);
+  scroll-margin-top: 88px;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  @media (max-width: 860px) {
+    order: 2;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-variation-settings: 'CRSV' 1, 'SHRP' 0;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.quote {
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.pitch {
+  max-width: 46ch;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+
+  li {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.actions {
+  margin-top: 8px;
+
+  @media (max-width: 860px) {
+    width: 100%;
+  }
+}
+
+.choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 60px;
+  padding: 0 40px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--font-display);
+  font-variation-settings: 'CRSV' 1;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--spruce);
+  }
+
+  @media (max-width: 860px) {
+    width: 100%;
+  }
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: min(76svh, 640px);
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 40px;
+  background: var(--stage);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    aspect-ratio: 5 / 4;
+    border-radius: 28px;
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s ease;
+
+  .stage[data-dragging='true'] & {
+    transition: none;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--stage-ink) 14%, transparent);
+  color: var(--stage-ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &[data-side='prev'] {
+    left: 12px;
+  }
+
+  &[data-side='next'] {
+    right: 12px;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--stage-ink) 26%, transparent);
+  }
+}
+
+.dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--stage-ink);
+    opacity: 0.45;
+
+    &[data-active='true'] {
+      background: var(--stage-ink);
+      opacity: 1;
+    }
+
+    &[data-saved='true'] {
+      border-radius: 3px;
+    }
+  }
+}
+
+// Панель вибору моделі — робочий інструмент власника, тому пунктир: це не частина готового сайту
+.picker {
+  padding: 14px 18px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 20px;
+}
+
+.pickerTitle {
+  font-weight: 700;
+}
+
+.pickerIdea {
+  margin-top: 2px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pickerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.keep {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  &:disabled {
+    border-color: var(--spruce);
+    background: var(--spruce);
+    color: #fff;
+    cursor: default;
+  }
+}
+
+.pickerHint {
+  flex: 1 1 220px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
