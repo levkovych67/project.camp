@@ -15,7 +15,7 @@
   --color-danger-surface: #FDE9E7;
   --color-warning: #8A5A00;
   --color-marker-yellow: #FFC53D;
-  --color-marker-violet: #8B5CF6;
+  --color-marker-violet: #9165F7;
   --color-marker-orange: #FF7A3D;
   --color-marker-green: #3AA36A;
   --color-marker-blue: #1FAEBD;
@@ -40,8 +40,9 @@
   --space-md: 24px;
   --space-lg: clamp(28px, 4vw, 56px);
   --space-xl: clamp(48px, 8vw, 96px);
-  --space-content-max: 1240px;
+  --space-content-max: 1760px;
   --radius-tile: 0px;
+  --radius-control: 14px;
   --radius-pill: 999px;
   --motion-fast: 150ms;
   --motion-draw: 1800ms;

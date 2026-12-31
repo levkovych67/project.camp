@@ -72,6 +72,12 @@ export const locationViews = (slugs?: string[]): LocationView[] =>
     .filter((l): l is CampLocation => Boolean(l))
     .map(locationView);
 
+/** Поле сцени будиночка — колір однієї з цінностей локації; черга за номером дає різні сусідні плитки */
+export const locationStage = (slug: string): string => {
+  const own = catalog.values.filter((v) => v.locations.includes(slug));
+  return own[catalog.locations.findIndex((l) => l.slug === slug) % own.length].stage;
+};
+
 export const fopOf = (fopId: string): Fop | undefined => (fops as Fop[]).find((f) => f.id === fopId);
 
 /** Закріплені варіанти 3D-моделей цінностей: { vilnist: 'bird', ... } */
@@ -82,5 +88,5 @@ export const writeModelChoice = async (value: string, variant: string): Promise<
   return next;
 };
 
-/** Вибір моделей свайпом працює лише локально (next dev) або з MODEL_PICKER=1 */
-export const pickerEnabled = (): boolean => process.env.NODE_ENV !== 'production' || process.env.MODEL_PICKER === '1';
+/** Моделі вже обрано, тому панель вибору прихована всюди. Повернути її: MODEL_PICKER=1 */
+export const pickerEnabled = (): boolean => process.env.MODEL_PICKER === '1';

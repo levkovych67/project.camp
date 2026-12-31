@@ -12,7 +12,7 @@ import { BoarStage } from '@/widgets/BoarStage/BoarStage';
 import { BoarMark } from '@/widgets/Brand/BoarMark';
 import { Doodle } from '@/widgets/Brand/Doodle';
 import { InkIcon } from '@/widgets/Brand/InkIcon';
-import { Lettering } from '@/widgets/Brand/Lettering';
+import { DrawnTitle } from '@/widgets/Brand/Lettering';
 import { ValueHero } from '@/widgets/ValueHeroes/ValueHero';
 import { VALUE_MODELS } from '@/widgets/models/registry';
 import styles from './home.module.scss';
@@ -20,10 +20,10 @@ import styles from './home.module.scss';
 export const dynamic = 'force-dynamic';
 
 const STEPS = [
-  ['heart', 'Оберіть цінність', 'Чотири блоки вище — чотири добірки поїздок.'],
-  ['hut', 'Оберіть будиночок', 'У кожній добірці чотири локації в Карпатах.'],
+  ['heart', 'Оберіть цінність', 'Чотири блоки вище\u00a0— чотири добірки поїздок.'],
+  ['hut', 'Оберіть локацію', 'У кожній добірці їх чотири, усі в Карпатах.'],
   ['calendar', 'Оберіть дати', 'Календар показує заїзди саме цієї локації, вік і вільні місця.'],
-  ['letter', 'Залиште заявку', 'Менеджер підтвердить місце, аванс — 4\u00a0000\u00a0₴ за дитину.'],
+  ['letter', 'Залиште заявку', 'Менеджер підтвердить місце, аванс\u00a0— 4\u00a0000\u00a0₴ за дитину.'],
 ] as const;
 
 export default async function HomePage() {
@@ -36,13 +36,12 @@ export default async function HomePage() {
     <>
       <section className={styles.intro}>
         <h1 className={styles.introTitle}>
-          <Lettering lines={['Проєкт', 'Табір']} className={styles.wordmark} />
-          <span className="visually-hidden">Проєкт Табір</span>
+          <DrawnTitle lines={['Проєкт', 'Табір']} text="Проєкт Табір" className={styles.wordmark} />
         </h1>
         <div className={styles.introBody}>
           <p className={styles.introText}>
             Табір для всіх дітей: активних, сором&apos;язливих, спортивних, анімешних, домашніх, розбишак. Оберіть, що вам
-            ближче, — покажемо локації й дати.
+            ближче,{'\u00a0'}— покажемо локації й дати.
           </p>
           <div className={styles.introActions}>
             <a className={styles.introAction} href="#obraty">
@@ -70,7 +69,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div id="obraty">
+      <div id="obraty" className={styles.values}>
         {catalog.values.map((value) => (
           <ValueHero
             key={value.slug}

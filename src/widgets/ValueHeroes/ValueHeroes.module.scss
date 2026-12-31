@@ -1,6 +1,7 @@
 // src/widgets/ValueHeroes/ValueHeroes.module.scss
 // Стек блоків цінностей. Текст стоїть просто на тлі сторінки, кольорове поле має лише сцена:
 // уся сміливість блоку — у 3D-моделі, решта тиха.
+@use '../../shared/press' as *;
 
 .hero {
   display: grid;
@@ -48,6 +49,27 @@
   @media (max-width: 860px) {
     order: 2;
   }
+
+  // Планшет: про що блок — ліворуч, куди й коли — праворуч, щоб половина рядка не стояла порожня
+  @media (min-width: 600px) and (max-width: 860px) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px 24px;
+
+    .title {
+      grid-column: 1 / -1;
+    }
+
+    .facts {
+      grid-area: 2 / 2;
+    }
+
+    .actions {
+      grid-area: 3 / 2;
+      margin-top: 0;
+    }
+  }
 }
 
 .title {
@@ -57,7 +79,7 @@
 
 // Висота літер у всіх чотирьох назвах однакова, а довга назва займає всю колонку
 .lettering {
-  height: clamp(58px, 5.4vw, 78px);
+  height: clamp(58px, 5.4vw, 104px);
   width: auto;
   max-width: 100%;
   overflow: visible;
@@ -65,7 +87,7 @@
 
 .quote {
   max-width: 34ch;
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.65rem);
   line-height: 1.4;
   font-weight: 500;
 }
@@ -73,6 +95,7 @@
 .pitch {
   max-width: 46ch;
   color: var(--muted);
+  font-size: clamp(1.0625rem, 1.1vw, 1.2rem);
   line-height: 1.55;
 }
 
@@ -104,7 +127,7 @@
   min-width: 220px;
   min-height: 60px;
   padding: 0 40px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--ground);
   font-family: var(--font-display);
@@ -112,10 +135,12 @@
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  @include press;
 
-  &:hover {
-    background: var(--berry);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--berry);
+    }
   }
 
   @media (max-width: 860px) {
@@ -186,7 +211,7 @@
 .canvas {
   position: absolute;
   inset: 0;
-  transition: transform 0.25s ease;
+  transition: transform 200ms var(--motion-ease);
 
   .stage[data-dragging='true'] & {
     transition: none;
@@ -206,6 +231,7 @@
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
+  @include press;
 
   &[data-side='prev'] {
     left: 12px;
@@ -215,8 +241,10 @@
     right: 12px;
   }
 
-  &:hover {
-    background: color-mix(in srgb, var(--stage-ink) 26%, transparent);
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in srgb, var(--stage-ink) 26%, transparent);
+    }
   }
 }
 
@@ -250,7 +278,7 @@
 .picker {
   padding: 14px 18px;
   border: 1.5px dashed var(--line-strong);
-  border-radius: 20px;
+  border-radius: var(--radius-tile);
 }
 
 .pickerTitle {
@@ -275,22 +303,25 @@
   min-height: 44px;
   padding: 0 20px;
   border: 2px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  @include press;
 
-  &:hover:not(:disabled) {
-    background: var(--ink);
-    color: var(--ground);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--ground);
+    }
   }
 
   &:disabled {
     border-color: var(--berry);
     background: var(--berry);
-    color: #fff;
+    color: var(--color-on-link);
     cursor: default;
   }
 }

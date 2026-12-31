@@ -8,3 +8,21 @@
   width: 84%;
   height: 84%;
 }
+
+// Готове лого не показуємо, доки сцена вантажиться: його довелося б стерти, щоб вепр домалювався лініями.
+// Якщо сцена не прийшла за 4 секунди, лого стає на місце саме
+.waiting {
+  position: absolute;
+  inset: 0;
+  animation: arrive 1ms 4s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

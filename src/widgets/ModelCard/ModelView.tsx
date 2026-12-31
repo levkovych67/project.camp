@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import type { DragState } from '@/widgets/Stage3D/Stage3D';
 import styles from './ModelView.module.scss';
 
@@ -15,19 +16,24 @@ type Props = {
   sceneKey: string;
   label: string;
   /** Колір поля сцени */
-  stage?: string;
+  stage: string;
   spin?: 'full' | 'sway';
   night?: boolean;
   className?: string;
   /** Відстань камери: менше — модель більша */
   distance?: number;
+  /** Куди веде клік по полю. Для клавіатури поруч має бути звичайне посилання */
+  href?: string;
 };
 
-export const ModelView = ({ sceneKey, label, stage = '#CFE6C8', spin, night, className, distance }: Props) => {
+const CLICK = 6; // px: коротший рух — це клік, а не обертання моделі
+
+export const ModelView = ({ sceneKey, label, stage, spin, night, className, distance, href }: Props) => {
+  const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const dragRef = useRef<DragState>({ held: false, angle: 0, velocity: 0 });
-  const pointer = useRef({ id: -1, x: 0, t: 0 });
+  const pointer = useRef({ id: -1, x0: 0, x: 0, t: 0 });
 
   useEffect(() => {
     const el = box.current;
@@ -39,7 +45,7 @@ export const ModelView = ({ sceneKey, label, stage = '#CFE6C8', spin, night, cla
 
   const onDown = (e: ReactPointerEvent) => {
     if (!e.isPrimary) return;
-    pointer.current = { id: e.pointerId, x: e.clientX, t: performance.now() };
+    pointer.current = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: performance.now() };
     dragRef.current.held = true;
     dragRef.current.velocity = 0;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -58,6 +64,7 @@ export const ModelView = ({ sceneKey, label, stage = '#CFE6C8', spin, night, cla
     if (e.pointerId !== pointer.current.id) return;
     pointer.current.id = -1;
     dragRef.current.held = false;
+    if (href && e.type === 'pointerup' && e.button === 0 && Math.abs(e.clientX - pointer.current.x0) < CLICK) router.push(href);
   };
 
   return (
@@ -65,6 +72,7 @@ export const ModelView = ({ sceneKey, label, stage = '#CFE6C8', spin, night, cla
       ref={box}
       className={`${styles.view} ${className ?? ''}`}
       style={{ '--stage': stage } as CSSProperties}
+      data-link={Boolean(href)}
       role="img"
       aria-label={label}
       onPointerDown={onDown}

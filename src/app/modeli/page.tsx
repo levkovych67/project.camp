@@ -2,7 +2,7 @@
 // Каталог усіх 3D-моделей сайту: 12 варіантів для цінностей і 9 будиночків локацій. Робоча сторінка
 // для перегляду й погодження моделей; у навігації її немає.
 import type { Metadata } from 'next';
-import { catalog, readModelChoices } from '@/server/repo';
+import { catalog, locationStage, readModelChoices } from '@/server/repo';
 import { ModelView } from '@/widgets/ModelCard/ModelView';
 import { VALUE_MODELS } from '@/widgets/models/registry';
 import styles from './modeli.module.scss';
@@ -51,7 +51,7 @@ export default async function ModelsPage() {
         <div className={styles.grid}>
           {catalog.locations.map((location) => (
             <figure key={location.slug} className={styles.card}>
-              <ModelView sceneKey={`house/${location.model}`} label={`Будиночок локації «${location.name}»`} distance={6.9} />
+              <ModelView sceneKey={`house/${location.model}`} label={`Будиночок локації «${location.name}»`} stage={locationStage(location.slug)} distance={6.9} />
               <figcaption>
                 <strong>{location.name}</strong>
                 <span>

@@ -13,7 +13,7 @@ html:root {
   --line-strong: var(--color-border-strong);
   --alert: var(--color-danger);
   --page: var(--space-content-max);
-  --gutter: clamp(16px, 4vw, 40px);
+  --gutter: clamp(16px, 4vw, 64px);
 }
 
 *,
@@ -49,6 +49,42 @@ a {
   color: var(--berry);
 }
 
+// Без власного класу, щоб кнопки й плитки з власним наведенням не зачепило
+@media (hover: hover) {
+  :where(a:hover) {
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 3px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: var(--gutter);
+  z-index: 30;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -73,7 +109,10 @@ a {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }

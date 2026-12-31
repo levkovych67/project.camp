@@ -1,4 +1,6 @@
 // src/app/home.module.scss
+@use '../shared/press' as *;
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -19,25 +21,40 @@
 .wordmark {
   display: block;
   width: 100%;
-  max-width: 520px;
   height: auto;
   overflow: visible;
+
+  @media (max-width: 860px) {
+    max-width: 520px;
+  }
 }
 
 .introBody {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: clamp(24px, 2vw, 36px);
 
   @media (max-width: 860px) {
     order: 3;
+  }
+
+  // Планшет: дія стоїть поруч із текстом і лишається на першому екрані
+  @media (min-width: 600px) and (max-width: 860px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+
+    .socials {
+      grid-column: 1 / -1;
+      justify-content: start;
+    }
   }
 }
 
 .introText {
   max-width: 44ch;
-  font-size: var(--text-lead);
+  font-size: max(var(--text-lead), min(1.25vw, 1.5rem)); // росте далі разом із широкою колонкою
   line-height: var(--leading-lead);
 }
 
@@ -65,11 +82,13 @@
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+  @include press;
 
-  &:hover {
-    background: var(--ink);
-    color: var(--ground);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--ink);
+      color: var(--ground);
+    }
   }
 
   @media (max-width: 860px) {
@@ -86,15 +105,22 @@
   a {
     display: block;
     color: var(--ink);
-    font-size: 0.95rem;
+    font-size: clamp(0.95rem, 1vw, 1.125rem);
     line-height: 1.25;
     text-decoration: none;
 
-    &:hover strong {
-      text-decoration: underline;
-      text-decoration-color: var(--color-accent);
-      text-decoration-thickness: 3px;
-      text-underline-offset: 4px;
+    // У вузькій колонці підпис переноситься в усіх трьох, а не лише там, де не вліз
+    @media (min-width: 861px) and (max-width: 1180px) {
+      max-width: 6.5em;
+    }
+
+    @media (hover: hover) {
+      &:hover strong {
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 4px;
+      }
     }
   }
 
@@ -106,8 +132,8 @@
 
 .socialIcon {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: clamp(36px, 2.5vw, 48px);
+  height: clamp(36px, 2.5vw, 48px);
   margin: 0 0 6px -4px;
 }
 
@@ -116,7 +142,7 @@
   position: relative;
   grid-column: 2;
   grid-row: 1 / span 2;
-  padding-top: clamp(96px, 11vw, 150px);
+  padding-top: clamp(96px, 11vw, 160px);
 
   @media (max-width: 860px) {
     grid-column: 1;
@@ -127,24 +153,42 @@
   }
 }
 
+// На низькому екрані фото коротшає знизу, а небо під вепром лишається
 .introPhoto {
   display: block;
   width: 100%;
   height: auto;
+  max-height: max(400px, 100svh - clamp(20px, 3vw, 44px) - clamp(96px, 11vw, 160px) - 89px);
+  object-fit: cover;
+  object-position: 50% 0;
+
+  @media (max-width: 860px) {
+    max-height: none;
+  }
+
+  // Планшет: назва, фото й кнопка вміщаються в один екран
+  @media (min-width: 600px) and (max-width: 860px) {
+    max-height: max(340px, 100svh - 680px);
+  }
 }
 
 .introBoar {
   position: absolute;
   top: -10.5%;
   right: 2%;
-  width: 46%;
+  width: min(46%, 390px);
   aspect-ratio: 3 / 4;
 
   @media (max-width: 860px) {
     top: -4%;
     right: 0;
-    width: 44%;
+    width: min(44%, 230px);
   }
+}
+
+// Липка шапка не накриває перший блок після переходу за якорем
+.values {
+  scroll-margin-top: 65px;
 }
 
 .steps {
@@ -211,11 +255,19 @@
 
 .stepsMore {
   color: var(--muted);
+
+  // Посилання в реченні під пальцем отримують рядок 44 px
+  @media (pointer: coarse) {
+    a {
+      display: inline-block;
+      padding-block: 10px;
+    }
+  }
 }
 
 .stepIcon {
-  width: 64px;
-  height: 64px;
+  width: clamp(64px, 5vw, 88px);
+  height: clamp(64px, 5vw, 88px);
   margin-left: -6px;
 }
 

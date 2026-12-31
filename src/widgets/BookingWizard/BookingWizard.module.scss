@@ -1,38 +1,219 @@
 // src/widgets/BookingWizard/BookingWizard.module.scss
-// Сценарій вибору путівки. Колір цінності (--stage) лишається акцентом: кроки, обраний заїзд у календарі.
+// Сценарій вибору путівки. Колір цінності (--stage) веде крізь усі кроки: сцени, номер кроку, дні заїзду, вік.
+@use '../../shared/press' as *;
 
 .wizard {
   padding-block: clamp(20px, 3vw, 40px) 0;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 64px;
+
+  // Новий крок м'яко підіймається на місце попереднього
+  > section {
+    transition: opacity 200ms ease, translate 200ms var(--motion-ease);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
 }
 
 .crumb a {
+  display: inline-block;
+  padding-block: 10px;
   color: var(--muted);
   font-weight: 500;
   text-underline-offset: 4px;
 }
 
-.title {
-  margin-top: 8px;
-  font-variation-settings: 'CRSV' 1;
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+// ── Шапка: на першому кроці це блок цінності з головної, далі лише назва і кроки в один рядок ──
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+
+  .crumb {
+    flex: 0 0 100%;
+  }
+
+  &[data-first='true'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0 clamp(24px, 4vw, 64px);
+
+    .title {
+      display: block;
+    }
+
+    .titleWord {
+      display: block;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+    }
+
+    .lettering {
+      height: auto;
+      max-height: clamp(48px, 6.4vw, 104px);
+    }
+
+    .steps {
+      margin-top: 24px;
+
+      @media (max-width: 1360px) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    row-gap: 8px;
+
+    &[data-first='true'] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+
+      .steps {
+        margin-top: 16px;
+      }
+    }
+  }
 }
 
-.lead {
-  max-width: 60ch;
-  margin-top: 12px;
+.title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.titleWord {
+  font-variation-settings: 'CRSV' 1;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  // На телефоні в кроках із формою вистачає намальованої назви під посиланням «Усі путівки»
+  @media (max-width: 560px) {
+    display: none;
+  }
+}
+
+// Назва цінності тими самими літерами, що й на головній
+.lettering {
+  display: block;
+  width: auto;
+  height: clamp(42px, 4.4vw, 64px);
+  max-width: 100%;
+  overflow: visible;
+}
+
+// Що це за путівка: речення й три факти, зібрані як лічильники соцмереж на першому екрані
+.about {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+
+  > p {
+    max-width: 44ch;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(16px, 2vw, 32px);
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  list-style: none;
+
+  strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 10px;
+    font-size: 0.85rem;
+
+    strong {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Сцена й фото впритул, як у блоці цінності: квадрат і 3:4 однакової висоти, від крихти до кроків
+.visual {
+  --strip: clamp(280px, 23vw, 420px);
+
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  display: grid;
+  grid-template-columns: var(--strip) calc(var(--strip) * 0.75);
+  align-self: center;
+  gap: var(--space-tile);
+  height: var(--strip);
+
+  @media (max-width: 1360px) {
+    grid-row: 1 / span 3;
+  }
+
+  .scene {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  @media (max-width: 860px) {
+    --strip: clamp(136px, 34vw, 280px);
+
+    grid-column: 1;
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 14px;
+  }
+}
+
+.photo {
+  position: relative;
+  z-index: 1; // малюнок лягає і на сусідню плитку
+  height: 100%;
+  min-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.doodle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .steps {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 24px;
   list-style: none;
   counter-reset: step;
 
@@ -45,10 +226,10 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 0 16px 0 8px;
+    min-height: 44px;
+    padding: 0 16px 0 9px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: none;
     color: var(--muted);
     font: inherit;
@@ -63,8 +244,9 @@
       border-radius: 50%;
       background: var(--line);
       color: var(--ink);
+      font-variation-settings: 'CRSV' 1;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
     }
   }
 
@@ -72,8 +254,32 @@
     color: var(--ink);
     cursor: pointer;
 
-    &:hover {
-      border-color: var(--ink);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ink);
+      }
+    }
+  }
+
+  b {
+    font-weight: inherit;
+  }
+
+  // На телефоні всі п'ять кроків стають в один рядок: підпис лишається в поточного
+  @media (max-width: 560px) {
+    li:not([data-state='current']) {
+      button,
+      span {
+        padding: 0 9px;
+      }
+
+      b {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
     }
   }
 
@@ -90,71 +296,113 @@
 
   li[data-state='done'] button::before {
     background: var(--berry);
-    color: #fff;
+    color: var(--color-on-link);
   }
 }
 
 .stepTitle {
-  margin-top: clamp(24px, 4vw, 40px);
+  margin-top: clamp(20px, 3vw, 40px);
   font-variation-settings: 'CRSV' 1;
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   font-weight: 800;
   letter-spacing: -0.02em;
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .formError {
   margin-top: 16px;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-tile);
   background: var(--color-danger-surface);
   color: var(--alert);
   font-weight: 500;
 }
 
 .demo {
-  max-width: 70ch;
+  width: fit-content;
   margin-top: 12px;
   padding: 10px 14px;
   border: 1.5px dashed var(--line-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-tile);
   color: var(--muted);
   font-size: 0.95rem;
 }
 
-// ── Крок 1: будиночки ──
+.stepLead {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+// ── Крок 1: бази. Справжнє фото, а в його кутку врізана плитка з будиночком ──
 .houses {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+  gap: 12px var(--space-tile);
+  margin-top: 16px;
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media (max-width: 560px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.house {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 10px 14px;
-  border: 2px solid transparent;
-  border-radius: var(--radius-tile);
-  background: var(--surface);
+.place {
+  --tile: clamp(84px, 5vw, 96px);
 
-  &[data-selected='true'] {
-    border-color: var(--ink);
+  display: grid;
+  grid-template-columns: var(--tile) minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: var(--space-tile) 14px;
+  width: 100%;
+
+  img {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .scene {
+    width: var(--tile);
+  }
+}
+
+.placeName {
+  padding-right: 12px;
+
+  .houseWhere {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+}
+
+// Рядки спільні для сусідніх карток: опис, позначки й кнопки стоять на одній лінії
+.house {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-items: start;
+  justify-items: start;
+  padding-bottom: 28px;
+
+  &[data-selected='true'] img {
+    outline: 5px solid var(--ink);
+    outline-offset: -5px;
   }
 
   h3 {
-    margin-top: 6px;
-    padding-inline: 8px;
     font-variation-settings: 'CRSV' 1;
-    font-size: 1.45rem;
+    font-size: clamp(1.25rem, 1.35vw, 1.45rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -162,11 +410,18 @@
 
   > p,
   > ul {
-    padding-inline: 8px;
+    padding-right: 24px;
   }
 
-  > button {
-    margin-top: auto;
+  @media (max-width: 560px) {
+    > p,
+    > ul {
+      padding-right: 0;
+    }
+
+    > button {
+      width: 100%;
+    }
   }
 }
 
@@ -176,7 +431,7 @@
 }
 
 .houseAbout {
-  font-size: 0.95rem;
+  max-width: 48ch;
   line-height: 1.45;
 }
 
@@ -188,28 +443,35 @@
   list-style: none;
 
   li {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--ground);
-    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
   }
 }
 
 // ── Кнопки ──
+.chevron {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
 .primary,
 .secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  @include press;
 
   &:disabled {
     opacity: 0.45;
@@ -222,38 +484,67 @@
   background: var(--ink);
   color: var(--ground);
 
-  &:hover:not(:disabled) {
-    border-color: var(--berry);
-    background: var(--berry);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--berry);
+      background: var(--berry);
+    }
   }
 }
 
 .secondary {
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--muted);
   background: none;
   color: var(--ink);
 
-  &:hover:not(:disabled) {
-    border-color: var(--ink);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+  }
+}
+
+.submit {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--ground);
+    }
   }
 }
 
 // ── Крок 2: календар і заїзди ──
 .dates {
   display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
   align-items: start;
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(20px, 2.4vw, 40px);
   margin-top: 20px;
 
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 1199px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Обраний будиночок їде з першого кроку поруч із датами
+.chosenHouse {
+  @media (max-width: 1199px) {
+    display: none;
   }
 }
 
 .calendar {
   padding: 18px;
-  border-radius: 28px;
+  border-radius: var(--radius-tile);
   background: var(--surface);
 }
 
@@ -269,23 +560,28 @@
   }
 
   button {
+    display: grid;
+    place-items: center;
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line);
+    border: 2px solid var(--ink);
     border-radius: 50%;
     background: none;
     color: var(--ink);
-    font-size: 1.5rem;
-    line-height: 1;
     cursor: pointer;
+    @include press;
 
     &:disabled {
-      opacity: 0.3;
+      border-color: var(--line);
+      color: var(--line-strong);
       cursor: default;
     }
 
-    &:hover:not(:disabled) {
-      border-color: var(--ink);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--ink);
+        color: var(--ground);
+      }
     }
   }
 }
@@ -311,7 +607,7 @@
   height: 44px;
   border: 0;
   background: none;
-  color: var(--line-strong);
+  color: var(--muted);
   font: inherit;
   font-variant-numeric: tabular-nums;
 
@@ -321,8 +617,19 @@
     font-weight: 700;
     cursor: pointer;
 
-    &:hover {
-      filter: brightness(0.94);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+    }
+
+    // Клітинки стоять впритул: сусідній день не має закривати рамку
+    &:focus-visible {
+      z-index: 1;
+      outline-offset: -3px;
+      outline-color: var(--ink);
     }
   }
 
@@ -337,6 +644,10 @@
   &[data-selected='true'] {
     background: var(--ink);
     color: var(--ground);
+
+    &:focus-visible {
+      outline-color: var(--stage);
+    }
   }
 
   &[data-full='true'] {
@@ -357,7 +668,39 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  container-type: inline-size;
   list-style: none;
+}
+
+// Рядок вибору: натискається весь, тому й рамка фокуса довкола всього рядка
+%choice {
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) ease;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--line-strong);
+    }
+  }
+
+  &[data-selected='true'] {
+    border-color: var(--ink);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--berry);
+    outline-offset: 2px;
+  }
+
+  input {
+    width: 20px;
+    height: 20px;
+    outline: none;
+    accent-color: var(--ink);
+  }
 }
 
 .shift {
@@ -365,33 +708,33 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 4px 16px;
-  padding: 14px 18px;
-  border: 2px solid transparent;
-  border-radius: 20px;
-  background: var(--surface);
-  cursor: pointer;
-
-  &[data-selected='true'] {
-    border-color: var(--ink);
-  }
+  padding: 16px 18px;
+  @extend %choice;
 
   &[data-full='true'] {
-    opacity: 0.55;
+    border-color: var(--line);
+    background: none;
+    color: var(--muted);
     cursor: not-allowed;
+
+    .shiftAge {
+      background: var(--line);
+      color: var(--muted);
+    }
   }
 
-  input {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--ink);
-  }
-
-  @media (max-width: 560px) {
+  @container (max-width: 540px) {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+
+    .shiftMain strong {
+      white-space: normal;
+    }
 
     .shiftAge {
       grid-column: 2;
       justify-self: start;
+      margin-top: 4px;
     }
 
     .shiftPrice {
@@ -424,7 +767,7 @@
 
 .shiftAge {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--stage);
   color: var(--stage-ink);
   font-size: 0.9rem;
@@ -433,17 +776,51 @@
 }
 
 // ── Крок 3: діти ──
+.kidsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 20px clamp(24px, 4vw, 64px);
+  margin-top: 20px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Вік і кількість лишаються перед очима, коли карток дітей більше, ніж влазить на екран
+.kidsAside {
+  @media (min-width: 861px) {
+    position: sticky;
+    top: 88px;
+  }
+}
+
 .ageBanner {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 12px 20px;
-  border-radius: 18px;
+  padding: clamp(20px, 2.4vw, 36px);
   background: var(--stage);
   color: var(--stage-ink);
   font-size: 1.1rem;
 
   strong {
+    display: block;
+    margin-top: 4px;
+    font-variation-settings: 'CRSV' 1;
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
     font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    padding: 12px 16px;
+    font-size: 1rem;
+
+    strong {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
   }
 }
 
@@ -452,7 +829,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-  margin-top: 20px;
+  margin-top: 16px;
   font-weight: 500;
 
   div {
@@ -471,6 +848,7 @@
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
+    @include press;
 
     &:disabled {
       border-color: var(--line);
@@ -496,32 +874,40 @@
 
 .kids {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20px;
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-  }
+  gap: var(--space-tile);
+  container-type: inline-size;
 }
 
+.formError + .kids {
+  margin-top: 16px;
+}
+
+// Одна дитина — один рядок: ім'я ширше, дата вужча
 .kid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 18px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+  align-items: start;
+  gap: 12px 16px;
+  padding: 18px 20px 20px;
   border: 0;
-  border-radius: 24px;
   background: var(--surface);
 
   legend {
     float: left;
-    width: 100%;
-    font-weight: 700;
+    grid-column: 1 / -1;
+    font-variation-settings: 'CRSV' 1;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  @container (max-width: 540px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 16px 18px;
   }
 }
 
 .verdict {
+  grid-column: 1 / -1;
   font-size: 0.95rem;
   font-weight: 500;
 
@@ -549,11 +935,20 @@
     width: 100%;
     min-height: 48px;
     padding: 10px 14px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 14px;
-    background: var(--surface);
+    border: 1.5px solid var(--muted);
+    border-radius: var(--radius-control);
+    background: var(--ground);
     color: var(--ink);
     font: inherit;
+    // Поле у фокусі не ховається під шапкою чи панеллю дій
+    scroll-margin-block: 100px;
+    transition: border-color var(--motion-fast) ease;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ink);
+      }
+    }
 
     &:focus-visible {
       outline: 3px solid var(--berry);
@@ -578,20 +973,36 @@
     font-size: 0.9rem;
   }
 
-  &[data-invalid='true'] input {
+  &[data-invalid='true'] input:not(:focus-visible) {
     border-color: var(--alert);
+  }
+}
+
+// ── Крок 4: про вас і про дорогу ──
+.contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 32px clamp(24px, 4vw, 64px);
+  margin-top: 20px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 760px;
-  margin-top: 20px;
+  gap: 20px 16px;
 
-  @media (max-width: 620px) {
-    grid-template-columns: 1fr;
+  .field:has(textarea) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
   }
 }
 
@@ -599,16 +1010,18 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 760px;
-  margin-block: 24px;
+  min-width: 0;
   border: 0;
 
   legend {
-    font-weight: 700;
-    font-size: 1.1rem;
+    font-variation-settings: 'CRSV' 1;
+    font-weight: 800;
+    font-size: 1.15rem;
   }
 
   p {
+    max-width: 60ch;
+    margin-bottom: 4px;
     color: var(--muted);
     font-size: 0.95rem;
   }
@@ -620,14 +1033,7 @@
     gap: 12px;
     min-height: 52px;
     padding: 8px 18px;
-    border: 2px solid transparent;
-    border-radius: 16px;
-    background: var(--surface);
-    cursor: pointer;
-
-    &[data-selected='true'] {
-      border-color: var(--ink);
-    }
+    @extend %choice;
 
     span:last-child {
       color: var(--muted);
@@ -635,53 +1041,73 @@
     }
   }
 
-  input {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--ink);
-  }
-
   em {
     color: var(--alert);
     font-style: normal;
+    font-weight: 500;
   }
 }
 
-.wizard > section > .field {
-  max-width: 760px;
+// Номер заявки й дати не рвуться посеред рядка
+.whole {
+  white-space: nowrap;
 }
 
 // ── Підсумок ──
-.summary,
-.bill {
-  max-width: 760px;
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 24px clamp(24px, 4vw, 64px);
   margin-top: 20px;
 
-  div {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  dt {
-    color: var(--muted);
-  }
-
-  dd {
-    font-weight: 500;
-    text-align: right;
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+// Значення стоїть одразу за назвою рядка, а не біля протилежного краю
+.summary div {
+  display: grid;
+  grid-template-columns: minmax(92px, 3fr) minmax(0, 9fr);
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.summary dt,
+.bill dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.person {
+  display: block;
+}
+
 .bill {
-  padding: 6px 20px;
-  border-radius: 24px;
+  padding: 8px clamp(16px, 2vw, 28px);
   background: var(--surface);
 
-  div:last-child {
-    border-bottom: 0;
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 0;
+    }
   }
 
   dd {
@@ -692,45 +1118,213 @@
 
   div:first-child dd {
     font-variation-settings: 'CRSV' 1;
-    font-size: 1.35rem;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
     font-weight: 800;
+    line-height: 1.1;
   }
 }
 
 .note {
-  max-width: 70ch;
-  margin-top: 16px;
+  max-width: 62ch;
   color: var(--muted);
+
+  .bill + &,
+  & + & {
+    margin-top: 16px;
+  }
 }
 
 .nav {
   position: sticky;
   bottom: 0;
+  z-index: 2;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 12px;
   margin-top: clamp(24px, 4vw, 40px);
-  padding-block: 14px;
-  background: linear-gradient(to top, var(--ground) 70%, transparent);
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--ground);
 
   &:empty {
     display: none;
   }
 
+  // Один рядок: стрілка, вибране, головна дія
   @media (max-width: 560px) {
-    button {
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+
+    .primary {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    .submit {
       flex: 1;
     }
   }
 }
 
-.done {
-  padding-top: clamp(16px, 4vw, 48px);
+.back {
+  gap: 6px;
+  padding-inline: 18px 26px;
+
+  @media (max-width: 560px) {
+    flex: none;
+    width: 56px;
+    padding: 0;
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+// Вибране видно на кожному кроці, його не треба тримати в голові
+.chosen {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  min-width: 0;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    font-weight: 700;
+  }
+
+  span {
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    font-size: 0.85rem;
+    line-height: 1.3;
+
+    .whole {
+      white-space: normal;
+    }
+  }
+}
+
+// ── Заявку надіслано: той самий хід, що й перший екран, — вепр на верхньому краї фото ──
+.doneTiles {
+  --boar-room: clamp(72px, 7.4vw, 124px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr);
+  grid-template-rows: var(--boar-room) auto;
+  gap: 0 var(--space-tile);
+
+  // Плитки 3:2 і 3:4 на колонках 6 і 3 мають однакову висоту
+  .photo {
+    grid-row: 2;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--space-tile);
+    padding-top: 52px;
+
+    .photo {
+      grid-row: auto;
+    }
+  }
+}
+
+.doneField {
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.4vw, 40px);
+  background: var(--stage);
+  color: var(--stage-ink);
+
+  p {
+    max-width: 44ch;
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+  }
+
+  @media (max-width: 860px) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+.doneTitle {
+  font-variation-settings: 'CRSV' 1;
+  font-size: clamp(2.1rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  &:focus {
+    outline: none;
+  }
+
+  // Праворуч від заголовка сидить вепр
+  @media (max-width: 860px) {
+    max-width: calc(100% - 100px);
+  }
+}
+
+.doneTeam {
+  grid-row: 2;
+  aspect-ratio: 3 / 2;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    grid-row: auto;
+  }
+}
+
+.doneBoar {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--boar-room) * -0.5);
+  right: calc(100% * 3 / 14 + 2%);
+  width: calc(var(--boar-room) * 1.65);
+  aspect-ratio: 3 / 4;
+
+  @media (max-width: 860px) {
+    top: -6px;
+    right: 8px;
+    width: 108px;
+  }
+}
+
+.doneTiles + .review {
+  margin-top: clamp(24px, 3vw, 48px);
 }
 
 .doneActions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 24px;
+
+  @media (max-width: 560px) {
+    > a {
+      flex: 1 0 auto;
+    }
+  }
 }

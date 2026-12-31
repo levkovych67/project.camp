@@ -2,8 +2,11 @@
 // Вибір путівки після кнопки «Обрати»: локація → дати → діти → контакти → підсумок.
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catalog, locationViews, today, upcomingShifts } from '@/server/repo';
+import { catalog, locationViews, readModelChoices, today, upcomingShifts } from '@/server/repo';
+import { PAGE_PHOTOS, VALUE_PHOTOS } from '@/shared/brand/photos';
+import { placeCover } from '@/shared/brand/places';
 import { BookingWizard } from '@/widgets/BookingWizard/BookingWizard';
+import { variantOf } from '@/widgets/models/registry';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,10 +22,14 @@ export default async function ChoosePage({ params, searchParams }: Props) {
   const [{ value: slug }, { l }] = await Promise.all([params, searchParams]);
   const value = catalog.values.find((v) => v.slug === slug);
   if (!value) notFound();
-  const shifts = await upcomingShifts(value.locations);
+  const [shifts, choices] = await Promise.all([upcomingShifts(value.locations), readModelChoices()]);
   return (
     <BookingWizard
       value={value}
+      model={variantOf(value.slug, choices[value.slug])}
+      photo={VALUE_PHOTOS[value.slug]}
+      donePhoto={PAGE_PHOTOS['pro-nas']}
+      places={Object.fromEntries(value.locations.map((slug) => [slug, placeCover(slug)]))}
       locations={locationViews(value.locations)}
       shifts={shifts}
       pricing={catalog.pricing}

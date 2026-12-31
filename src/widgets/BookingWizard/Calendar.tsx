@@ -6,6 +6,7 @@
 import { useMemo, useState } from 'react';
 import { MONTHS_NOM, monthGrid, monthsWithShifts, shiftOnDay } from '@/entities/camp/logic';
 import type { ShiftView } from '@/entities/camp/types';
+import { Chevron } from './Chevron';
 import styles from './BookingWizard.module.scss';
 
 type Props = { shifts: ShiftView[]; selected?: string; onSelect: (id: string) => void };
@@ -17,6 +18,14 @@ export const Calendar = ({ shifts, selected, onSelect }: Props) => {
   const chosen = shifts.find((s) => s.id === selected);
   const [index, setIndex] = useState(() => Math.max(0, months.indexOf((chosen ?? shifts[0])?.start.slice(0, 7) ?? '')));
   const month = months[Math.min(index, months.length - 1)];
+  // Заїзд, обраний у списку поруч, календар показує сам: гортати до його місяця не треба
+  const [shown, setShown] = useState(selected);
+  if (selected !== shown) {
+    setShown(selected);
+    if (chosen && month !== chosen.start.slice(0, 7) && month !== chosen.end.slice(0, 7)) {
+      setIndex(months.indexOf(chosen.start.slice(0, 7)));
+    }
+  }
   if (!month) return null;
   const [year, monthNumber] = month.split('-').map(Number);
 
@@ -24,18 +33,18 @@ export const Calendar = ({ shifts, selected, onSelect }: Props) => {
     <div className={styles.calendar}>
       <div className={styles.calendarHead}>
         <button type="button" onClick={() => setIndex((i) => i - 1)} disabled={index === 0} aria-label="Попередній місяць із заїздами">
-          ‹
+          <Chevron to="back" />
         </button>
         <strong aria-live="polite">
           {MONTHS_NOM[monthNumber - 1]} {year}
         </strong>
         <button type="button" onClick={() => setIndex((i) => i + 1)} disabled={index >= months.length - 1} aria-label="Наступний місяць із заїздами">
-          ›
+          <Chevron to="forward" />
         </button>
       </div>
-      <div className={styles.calendarGrid} role="grid" aria-label={`Заїзди, ${MONTHS_NOM[monthNumber - 1]} ${year}`}>
+      <div className={styles.calendarGrid} role="group" aria-label={`Заїзди, ${MONTHS_NOM[monthNumber - 1]} ${year}`}>
         {WEEKDAYS.map((day) => (
-          <span key={day} className={styles.weekday} role="columnheader">
+          <span key={day} className={styles.weekday} aria-hidden="true">
             {day}
           </span>
         ))}
@@ -62,6 +71,7 @@ export const Calendar = ({ shifts, selected, onSelect }: Props) => {
                 data-full={full}
                 data-selected={shift.id === selected}
                 data-edge={iso === shift.start ? 'start' : iso === shift.end ? 'end' : undefined}
+                aria-pressed={shift.id === selected}
                 disabled={full}
                 onClick={() => onSelect(shift.id)}
                 aria-label={`${day}, заїзд «${shift.name}»${full ? ', місць немає' : ''}`}>
@@ -70,7 +80,10 @@ export const Calendar = ({ shifts, selected, onSelect }: Props) => {
             );
           })}
       </div>
-      <p className={styles.calendarHint}>Зафарбовані дні — заїзди цієї локації. Натисніть будь-який день заїзду.</p>
+      <p className={styles.calendarHint}>
+        Зафарбовані дні — заїзди цієї локації. Натисніть будь-який день заїзду.
+        {shifts.some((s) => s.seatsLeft === 0) && ' У заштрихованих місць уже немає.'}
+      </p>
     </div>
   );
 };

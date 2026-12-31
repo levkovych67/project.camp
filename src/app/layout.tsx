@@ -35,10 +35,14 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="uk" className={geologica.variable}>
+    // data-scroll-behavior: плавно їдемо лише до якоря, а нова сторінка відкривається одразу згори
+    <html lang="uk" className={geologica.variable} data-scroll-behavior="smooth">
       <body suppressHydrationWarning>
+        <a className="skip-link" href="#vmist">
+          До вмісту
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="vmist">{children}</main>
         <Footer />
       </body>
     </html>

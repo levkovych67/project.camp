@@ -1,0 +1,8 @@
+// Знак табору на кольоровому полі, коли браузер не вміє WebGL
+.flat {
+  position: absolute;
+  inset: 24% 0;
+  width: 100%;
+  height: 52%;
+  color: var(--color-text);
+}

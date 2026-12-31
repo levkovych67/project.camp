@@ -1,7 +1,7 @@
 // src/widgets/ValueHeroes/ValueHero.tsx
 // Блок однієї цінності на головній — адаптація героя колекції YEDRIL (HeroBlock): зліва назва, формулювання
 // цінності та кнопка «Обрати», справа 3D-сцена. Замість колекції товарів — добірка поїздок: назви локацій і кількість заїздів.
-// У режимі вибору (picker, лише локально) сцену гортають свайпом між трьома варіантами моделі й закріплюють один.
+// У режимі вибору (picker, вмикається лише з MODEL_PICKER=1) сцену гортають свайпом між трьома варіантами моделі й закріплюють один.
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -12,7 +12,7 @@ import Link from 'next/link';
 import { plural } from '@/entities/camp/logic';
 import type { CampValue } from '@/entities/camp/types';
 import type { Photo } from '@/shared/brand/photos';
-import { Lettering } from '@/widgets/Brand/Lettering';
+import { DrawnTitle } from '@/widgets/Brand/Lettering';
 import { Doodle } from '@/widgets/Brand/Doodle';
 import type { DragState } from '@/widgets/Stage3D/Stage3D';
 import type { ModelVariant } from '@/widgets/models/registry';
@@ -128,8 +128,7 @@ export const ValueHero = ({ value, photo, stats, variants, chosen, picker, title
       style={{ '--stage': value.stage, '--stage-ink': value.ink } as CSSProperties}>
       <div className={styles.text}>
         <TitleTag className={styles.title}>
-          <Lettering lines={[value.title]} tint={value.title.length} className={styles.lettering} />
-          <span className="visually-hidden">{value.title}</span>
+          <DrawnTitle lines={[value.title]} tint={value.title.length} className={styles.lettering} />
         </TitleTag>
         <p className={styles.quote}>{value.quote}</p>
         <p className={styles.pitch}>{value.pitch}</p>

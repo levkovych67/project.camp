@@ -4,6 +4,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
+import type { RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { CatmullRomCurve3, DoubleSide, ExtrudeGeometry, Shape, TubeGeometry, Vector3 } from 'three';
 import type { Group, Mesh } from 'three';
@@ -81,9 +82,9 @@ const Slab = ({ geometry, face, side }: { geometry: ExtrudeGeometry; face: strin
   </mesh>
 );
 
-type BoarProps = { still: boolean };
+type BoarProps = { still: boolean; /** Пласке лого вже було на екрані: домальовувати нічого */ drawn: RefObject<boolean> };
 
-function Boar({ still }: BoarProps) {
+function Boar({ still, drawn }: BoarProps) {
   const head = useRef<Group>(null);
   const ink = useRef<Group>(null);
   const fills = useRef<Group>(null);
@@ -128,7 +129,7 @@ function Boar({ still }: BoarProps) {
       return;
     }
     const t = clock.elapsedTime;
-    born.current ??= t;
+    born.current ??= drawn.current ? t - DRAW * 2 : t;
     const age = t - born.current;
     // Лінії домальовуються одна за одною, далі проступає колір
     ink.current?.children.forEach((child, i) => {
@@ -184,9 +185,9 @@ function Boar({ still }: BoarProps) {
   );
 }
 
-type Props = { active: boolean; still: boolean; onReady: () => void };
+type Props = { active: boolean; still: boolean; drawn: RefObject<boolean>; onReady: () => void };
 
-export default function Boar3D({ active, still, onReady }: Props) {
+export default function Boar3D({ active, still, drawn, onReady }: Props) {
   return (
     <Canvas
       flat
@@ -196,7 +197,7 @@ export default function Boar3D({ active, still, onReady }: Props) {
       camera={{ fov: 28, position: [0, 0, 9.4] }}
       onCreated={onReady}
       style={{ width: '100%', height: '100%' }}>
-      <Boar still={still} />
+      <Boar still={still} drawn={drawn} />
     </Canvas>
   );
 }

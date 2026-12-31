@@ -1,0 +1,46 @@
+// src/app/[page]/PhotoRows.module.scss
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tile);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-tile);
+}
+
+.tile {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--ratio);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 700px) {
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row {
+    display: contents;
+  }
+
+  .tile {
+    aspect-ratio: 1;
+  }
+
+  // Перше фото, а в парній кількості й останнє, стоять на всю ширину: порожньої клітинки немає
+  .row:first-child .tile:first-child,
+  .rows[data-even='true'] .row:last-child .tile:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+}
