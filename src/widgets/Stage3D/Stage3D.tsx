@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import type { Group } from 'three';
+import type { Group, PerspectiveCamera } from 'three';
 import { BoarMark } from '@/widgets/Brand/BoarMark';
 import { SceneBoundary } from './SceneBoundary';
 import { inkOutline } from './ink';
@@ -27,8 +27,11 @@ type Props = {
   dragRef?: RefObject<DragState>;
   /** Камера ближче для дрібних сцен (будиночки в картках) */
   distance?: number;
+  /** Полотно готове: можна прибирати малюнок, що стояв на його місці */
+  onReady?: () => void;
 };
 
+const FOV = 30;
 const SPIN = 0.35; // рад/с
 const START = 0.6;
 const STILL = 0.35; // нерухома сцена стоїть упівоберта, щоб було видно об'єм
@@ -78,13 +81,27 @@ function Turntable({ children, sceneKey, spin = 'full', dragRef, still }: Turnta
       if (!drag?.held) s.angle += SPIN * dt;
       table.rotation.y = s.angle + extra;
     }
-    const k = Math.min(1, (t - s.born) / 0.45);
-    table.scale.setScalar(0.82 + 0.18 * (1 - Math.pow(1 - k, 3)));
+    const k = Math.min(1, (t - s.born) / 0.3);
+    table.scale.setScalar(0.94 + 0.06 * (1 - Math.pow(1 - k, 3)));
   });
   return <group ref={group}>{children}</group>;
 }
 
-export default function Stage3D({ children, sceneKey, spin, active = true, night = false, dragRef, distance = 8.6 }: Props) {
+/** Плитка, вища за свою ширину, відсуває кадр: острів видно цілим, а не обрізаним з боків */
+function FitWidth() {
+  const camera = useThree((s) => s.camera) as PerspectiveCamera;
+  const { width, height } = useThree((s) => s.size);
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    const half = Math.tan((FOV / 2) * (Math.PI / 180)) / Math.min(1, width / height);
+    camera.fov = Math.atan(half) * 2 * (180 / Math.PI);
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, width, height, invalidate]);
+  return null;
+}
+
+export default function Stage3D({ children, sceneKey, spin, active = true, night = false, dragRef, distance = 8.6, onReady }: Props) {
   // Ближча камера (будиночки) дивиться нижче: у них немає високого неба над островом
   const look = distance < 8 ? 0.35 : 0.85;
   const still = useStill();
@@ -95,9 +112,13 @@ export default function Stage3D({ children, sceneKey, spin, active = true, night
         dpr={[1, 1.75]}
         frameloop={still ? 'demand' : active ? 'always' : 'never'}
         gl={{ antialias: true, alpha: true }}
-        camera={{ fov: 30, position: [0, look + distance * 0.24, distance] }}
-        onCreated={({ camera }) => camera.lookAt(0, look, 0)}
+        camera={{ fov: FOV, position: [0, look + distance * 0.24, distance] }}
+        onCreated={({ camera }) => {
+          camera.lookAt(0, look, 0);
+          onReady?.();
+        }}
         style={{ width: '100%', height: '100%' }}>
+        {distance < 8 && <FitWidth />}
         <hemisphereLight args={night ? ['#DDE1FF', '#4A4B80', 1.25] : ['#FFFFFF', '#C9D3B8', 1.15]} />
         <directionalLight position={[4, 6, 5]} intensity={night ? 0.9 : 1.9} color={night ? '#C9D2FF' : '#FFFFFF'} />
         <directionalLight position={[-5, 3, -4]} intensity={night ? 0.3 : 0.6} />

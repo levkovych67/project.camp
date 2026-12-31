@@ -72,7 +72,7 @@ const buildRim = () => {
   return new TubeGeometry(new CatmullRomCurve3(points, true, 'centripetal'), points.length * 3, LINE, 6, true);
 };
 
-const DRAW = 1.8; // с, як токен motion.draw
+const DRAW = 1.2; // с, як токен motion.draw
 
 /** Лице форми світле, боки темні: на малюнку так показують товщину */
 const Slab = ({ geometry, face, side }: { geometry: ExtrudeGeometry; face: string; side: string }) => (
@@ -135,7 +135,7 @@ function Boar({ still, drawn }: BoarProps) {
     ink.current?.children.forEach((child, i) => {
       const line = parts.lines[i];
       const start = (i / parts.lines.length) * DRAW * 0.6;
-      const k = Math.min(1, Math.max(0, (age - start) / (DRAW * 0.4)));
+      const k = 1 - Math.pow(1 - Math.min(1, Math.max(0, (age - start) / (DRAW * 0.4))), 3);
       const [tube, first, last] = child.children as Mesh[];
       tube.geometry.setDrawRange(0, Math.floor((line.total * k) / 36) * 36);
       first.visible = k > 0;

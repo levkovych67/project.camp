@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Geologica } from 'next/font/google';
 import { headers } from 'next/headers';
+import { Stickers } from '@/widgets/Brand/Stickers';
 import { Footer } from '@/widgets/Chrome/Footer';
 import { Header } from '@/widgets/Chrome/Header';
 import { SITE } from '@/shared/site';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="vmist">{children}</main>
         <Footer />
+        <Stickers />
       </body>
     </html>
   );

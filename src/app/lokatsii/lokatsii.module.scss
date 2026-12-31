@@ -56,7 +56,7 @@ $narrow: 860px;
   background: var(--color-accent);
   color: var(--color-on-accent);
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: var(--ink);
       color: var(--ground);
@@ -69,7 +69,7 @@ $narrow: 860px;
   background: var(--ink);
   color: var(--ground);
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: var(--berry);
     }
@@ -152,7 +152,7 @@ $narrow: 860px;
       color: var(--ink);
       transition: translate var(--motion-fast) var(--motion-ease);
 
-      @media (hover: hover) {
+      @media (hover: hover) and (pointer: fine) {
         &:hover {
           translate: 0 -4px;
         }
@@ -170,6 +170,42 @@ $narrow: 860px;
   max-width: 100%;
   height: clamp(48px, 4.4vw, 78px);
   overflow: visible;
+}
+
+// На телефоні парні бази стоять як блок цінності: фото й сцена впритул, назва на всю ширину під ними
+@media (max-width: 640px) {
+  .card:nth-child(even) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .cover img {
+      height: 100%;
+      aspect-ratio: 4 / 5;
+    }
+
+    .place {
+      display: contents;
+
+      .tile {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+
+      > div:last-child {
+        padding-block: 8px;
+      }
+    }
+
+    .cardName {
+      height: 56px;
+    }
+
+    .place > div:last-child,
+    > p {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .values {
@@ -191,7 +227,7 @@ $narrow: 860px;
     text-decoration: none;
     @include press;
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       &:hover {
         background: var(--ink);
         color: var(--ground);
@@ -263,7 +299,7 @@ $narrow: 860px;
 
   @media (max-width: $narrow) {
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -276,6 +312,14 @@ $narrow: 860px;
 
   .title {
     width: 100%;
+
+    // Назва лежить на нижньому краї фото
+    @media (max-width: $narrow) {
+      position: relative;
+      z-index: 1;
+      margin-top: -56px;
+      padding-inline: 8px;
+    }
   }
 }
 
@@ -481,6 +525,7 @@ $narrow: 860px;
 }
 
 .tripText {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -498,6 +543,28 @@ $narrow: 860px;
   p {
     max-width: 40ch;
     font-weight: 500;
+  }
+}
+
+// Телефон: фото широке, малюнок у його куті, а назва цінності лежить на стику фото й поля
+@media (max-width: 560px) {
+  .tripPhoto img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tripDoodle {
+    right: 0;
+    left: auto;
+    width: 56%;
+  }
+
+  .tripText {
+    z-index: 1;
+    padding-top: 0;
+
+    h3 {
+      margin-top: -30px;
+    }
   }
 }
 

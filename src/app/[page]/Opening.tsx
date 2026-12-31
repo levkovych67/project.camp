@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { formatUAH } from '@/entities/camp/logic';
 import { catalog } from '@/server/repo';
 import type { ContentPage } from '@/shared/content/pages';
+import { SITE } from '@/shared/site';
 import { BoarMark } from '@/widgets/Brand/BoarMark';
 import { Doodle } from '@/widgets/Brand/Doodle';
 import { DrawnTitle } from '@/widgets/Brand/Lettering';
@@ -37,6 +38,12 @@ export const Opening = ({ page, look }: { page: ContentPage; look: PageLook }) =
         {look.drawn ? <DrawnTitle lines={look.drawn} text={page.title} tint={page.title.length} className={styles.lettering} /> : tidy(page.title)}
       </h1>
       <p className={styles.lead}>{tidy(page.lead)}</p>
+      {/* На телефоні до дії в кінці сторінки п'ять екранів, тож на «Доступності» вона є й на першому */}
+      {look.end.contact && (
+        <a href={SITE.telegram} className={styles.headAction}>
+          Відкрити Telegram
+        </a>
+      )}
     </header>
   );
   const photo = (

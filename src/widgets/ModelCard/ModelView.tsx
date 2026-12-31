@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
+import { BoarMark } from '@/widgets/Brand/BoarMark';
+import { InkIcon } from '@/widgets/Brand/InkIcon';
 import type { DragState } from '@/widgets/Stage3D/Stage3D';
 import styles from './ModelView.module.scss';
 
@@ -32,13 +34,20 @@ export const ModelView = ({ sceneKey, label, stage, spin, night, className, dist
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [ready, setReady] = useState(false);
   const dragRef = useRef<DragState>({ held: false, angle: 0, velocity: 0 });
   const pointer = useRef({ id: -1, x0: 0, x: 0, t: 0 });
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '120px 0px' });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setVisible(e.isIntersecting);
+        if (!e.isIntersecting) setReady(false);
+      },
+      { rootMargin: '120px 0px' }
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -79,8 +88,18 @@ export const ModelView = ({ sceneKey, label, stage, spin, night, className, dist
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}>
+      {/* Доки сцена вантажиться, на полі стоїть малюнок, а не порожній колір */}
+      {!ready && (sceneKey.startsWith('house/') ? <InkIcon name="hut" className={styles.waiting} /> : <BoarMark weight={9} className={styles.waiting} />)}
       {visible && (
-        <ModelStage sceneKey={sceneKey} spin={spin} night={night} active={visible} dragRef={dragRef} distance={distance} />
+        <ModelStage
+          sceneKey={sceneKey}
+          spin={spin}
+          night={night}
+          active={visible}
+          dragRef={dragRef}
+          distance={distance}
+          onReady={() => setReady(true)}
+        />
       )}
     </div>
   );

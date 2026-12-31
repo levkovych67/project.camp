@@ -38,9 +38,44 @@
   }
 
   // Перше фото, а в парній кількості й останнє, стоять на всю ширину: порожньої клітинки немає
-  .row:first-child .tile:first-child,
-  .rows[data-even='true'] .row:last-child .tile:last-child {
+  .rows[data-phone='wide'] .row:first-child .tile:first-child,
+  .rows[data-phone='wide'][data-even='true'] .row:last-child .tile:last-child {
     grid-column: 1 / -1;
     aspect-ratio: 3 / 2;
+  }
+
+  .rows[data-phone='pair'] .tile {
+    aspect-ratio: 4 / 5;
+  }
+
+  .rows[data-phone='tallLeft'] .tile:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .rows[data-phone='tallRight'] .tile:last-child {
+    grid-area: 1 / 2 / span 2;
+    aspect-ratio: auto;
+  }
+
+  // Стрічка виходить за край екрана: наступний кадр видно, тож зрозуміло, що її гортають
+  .rows[data-phone='rail'] {
+    display: flex;
+    flex-direction: row;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    .tile {
+      flex: none;
+      height: 212px;
+      max-width: 80vw;
+      aspect-ratio: var(--ratio);
+      scroll-snap-align: start;
+    }
   }
 }

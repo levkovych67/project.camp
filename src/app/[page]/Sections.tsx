@@ -10,7 +10,7 @@ import { Doodle } from '@/widgets/Brand/Doodle';
 import { InkIcon } from '@/widgets/Brand/InkIcon';
 import { DrawnTitle } from '@/widgets/Brand/Lettering';
 import { ACTIVITY_PHOTOS, PARTNER_FOUND_AT, PAYMENT_ICONS, ROAD_PHOTO, dayField } from './looks';
-import type { SectionLook } from './looks';
+import type { PhoneLook, SectionLook } from './looks';
 import { PhotoRows } from './PhotoRows';
 import { Route } from './Route';
 import { tidy } from './tidy';
@@ -18,14 +18,44 @@ import styles from './content.module.scss';
 
 const Texts = ({ items }: { items?: string[] }) => items?.map((t) => <p key={t}>{tidy(t)}</p>);
 
-const List = ({ items }: { items?: string[] }) =>
+/** «Без позначок: ніхто не знає…» — слова до двокрапки окремо, на телефоні вони стають підзаголовком */
+const Lead = ({ text }: { text: string }) => {
+  const [, lead, rest] = text.match(/^([^:]+:) (.+)$/) ?? [];
+  return lead ? (
+    <>
+      <b>{tidy(lead)}</b> {tidy(rest)}
+    </>
+  ) : (
+    tidy(text)
+  );
+};
+
+const List = ({ items, marks }: { items?: string[]; marks?: PhoneLook['marks'] }) =>
   items && (
-    <ul className={styles.ticks}>
+    <ul className={styles.ticks} data-marks={marks}>
       {items.map((item) => (
-        <li key={item}>{tidy(item)}</li>
+        <li key={item}>{marks === 'lead' ? <Lead text={item} /> : tidy(item)}</li>
       ))}
     </ul>
   );
+
+/** «Молодші, 9–12 років»: на телефоні вік великим числом, як у бронюванні */
+const Heading = ({ text }: { text: string }) => {
+  const [before, age, after] = text.split(/(\d+–\d+)/);
+  return (
+    <h2>
+      {age ? (
+        <>
+          <span className={styles.ageGroup}>{before}</span>
+          <span className={styles.age}>{tidy(age)}</span>
+          {tidy(after)}
+        </>
+      ) : (
+        tidy(text)
+      )}
+    </h2>
+  );
+};
 
 const Pairs = ({ items }: { items?: [string, string][] }) =>
   items && (
@@ -157,11 +187,13 @@ const VISUALS: Record<Exclude<SectionLook, PlainLook | 'activities'>, (block: Bl
   ),
 };
 
-export const Section = ({ block, look, photos }: { block: Block; look?: SectionLook; photos?: Photo[] }) => {
-  const heading = block.heading && <h2>{tidy(block.heading)}</h2>;
+type SectionProps = { block: Block; look?: SectionLook; phone?: PhoneLook; photos?: Photo[] };
+
+export const Section = ({ block, look, phone, photos }: SectionProps) => {
+  const heading = block.heading && <Heading text={block.heading} />;
   const gallery = photos && (
     <div className={styles.sectionPhotos}>
-      <PhotoRows photos={photos} />
+      <PhotoRows photos={photos} phone={phone?.rows} />
     </div>
   );
 
@@ -211,11 +243,11 @@ export const Section = ({ block, look, photos }: { block: Block; look?: SectionL
   }
 
   const plain = (
-    <section className={styles.block} data-look={look}>
+    <section className={styles.block} data-look={look} data-phone-field={phone?.field}>
       {heading}
       <div className={styles.body}>
         <Texts items={block.text} />
-        <List items={block.list} />
+        <List items={block.list} marks={phone?.marks} />
         <Pairs items={block.pairs} />
       </div>
     </section>

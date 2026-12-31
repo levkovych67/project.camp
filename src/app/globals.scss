@@ -50,7 +50,7 @@ a {
 }
 
 // Без власного класу, щоб кнопки й плитки з власним наведенням не зачепило
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   :where(a:hover) {
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 3px;

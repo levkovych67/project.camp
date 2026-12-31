@@ -3,11 +3,19 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV, SITE } from '@/shared/site';
+import { MORE_NAV, NAV, SITE } from '@/shared/site';
 import { BoarMark } from '@/widgets/Brand/BoarMark';
 import styles from './Chrome.module.scss';
+
+/** Риски кнопки меню проведені двічі, як літери Lettering: широко чорнилом і вужче кольором */
+const STROKES = [
+  { d: 'M8 12 39 9', color: 'var(--color-accent)' },
+  { d: 'M7 23 40 25', color: 'var(--color-marker-yellow)' },
+  { d: 'M9 39 38 37', color: 'var(--color-marker-blue)' },
+];
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
@@ -64,19 +72,34 @@ export const Header = () => {
           aria-controls="site-nav"
           aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
           onClick={() => setOpen((v) => !v)}>
-          <span />
-          <span />
+          <svg viewBox="0 0 48 48" fill="none" strokeLinecap="square" strokeLinejoin="round" aria-hidden="true">
+            {STROKES.map(({ d, color }) => (
+              <g key={d}>
+                <path d={d} stroke="var(--color-text)" strokeWidth={10} />
+                <path d={d} stroke={color} strokeWidth={5.5} />
+              </g>
+            ))}
+          </svg>
         </button>
         <nav id="site-nav" className={styles.nav} data-open={open} aria-label="Розділи сайту">
-          {NAV.map((item) => (
+          {NAV.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
+              style={{ '--i': i } as CSSProperties}
               aria-current={current(item.href) ? (path === item.href ? 'page' : 'true') : undefined}
               onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           ))}
+          <div className={styles.more}>
+            <BoarMark className={styles.moreBoar} weight={9} painted />
+            {MORE_NAV.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={current(item.href) ? 'page' : undefined} onClick={() => setOpen(false)}>
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </nav>
       </div>
     </header>

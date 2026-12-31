@@ -27,9 +27,11 @@ export const NAV = [
   { href: '/pro-nas', label: 'Про нас' },
 ];
 
-export const FOOTER_NAV = [
-  ...NAV,
+/** У рядок широкої шапки не вміщаються: стоять у підвалі та другим рядом меню на телефоні */
+export const MORE_NAV = [
   { href: '/komanda', label: 'Команда' },
   { href: '/dostupnist', label: 'Доступність' },
   { href: '/yak-zabroniuvaty', label: 'Як забронювати' },
 ];
+
+export const FOOTER_NAV = [...NAV, ...MORE_NAV];

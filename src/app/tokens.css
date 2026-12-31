@@ -45,6 +45,10 @@
   --radius-control: 14px;
   --radius-pill: 999px;
   --motion-fast: 150ms;
-  --motion-draw: 1800ms;
-  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-close: 140ms;
+  --motion-open: 220ms;
+  --motion-stick: 260ms;
+  --motion-draw: 1200ms;
+  --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
 }

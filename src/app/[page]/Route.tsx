@@ -20,6 +20,6 @@ export const Route = ({ stops }: { stops: [string, string][] }) => (
         </div>
       ))}
     </dl>
-    <BoarMark className={styles.routeBoar} weight={9} painted />
+    <BoarMark className={styles.routeBoar} weight={9} painted sticker />
   </div>
 );

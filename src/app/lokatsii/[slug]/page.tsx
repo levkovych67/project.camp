@@ -77,7 +77,7 @@ export default async function LocationPage({ params }: Props) {
       {photos.length > 0 && (
         <section className={styles.gallery}>
           <h2>Як тут насправді</h2>
-          <PhotoRows photos={photos} />
+          <PhotoRows photos={photos} phone="rail" />
         </section>
       )}
 

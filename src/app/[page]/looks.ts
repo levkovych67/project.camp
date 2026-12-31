@@ -4,6 +4,7 @@
 import { FEED_PHOTOS, HERO_PHOTO, PAGE_PHOTOS, VALUE_PHOTOS } from '@/shared/brand/photos';
 import type { Photo } from '@/shared/brand/photos';
 import { CAMP_PHOTOS, PLACE_PHOTOS, placeCover } from '@/shared/brand/places';
+import type { PhoneRows } from './PhotoRows';
 import type { InkIconName } from '@/widgets/Brand/InkIcon';
 
 export type SectionLook =
@@ -22,6 +23,16 @@ export type SectionLook =
   | 'hearts' // кроки із серцем, що зафарбовується
   | 'roster'; // імена фломастером
 
+/** Вигляд розділу на телефоні: там усе стоїть одне під одним, тож розділи різняться будовою */
+export type PhoneLook = {
+  /** Розкладка фото розділу */
+  rows?: PhoneRows;
+  /** Знак списку: галочка — входить, плюс — доплачується, квадрат — зібрати, lead — слова до двокрапки великі */
+  marks?: 'check' | 'plus' | 'box' | 'lead';
+  /** Кольорове поле під розділом */
+  field?: 'yellow' | 'orange';
+};
+
 export type PageLook = {
   /** split — текст поруч із фото; banner — назва на краю широкого фото; price — поле з цінами; tiles — кроки сіткою; questions — фото стоїть поруч із питаннями */
   opening: 'split' | 'banner' | 'price' | 'tiles' | 'questions';
@@ -35,6 +46,8 @@ export type PageLook = {
   sections: Record<string, SectionLook>;
   /** Справжні фото під розділом із таким заголовком */
   photos?: Record<string, Photo[]>;
+  /** Телефон: за заголовком розділу, а для ряду перед кінцівкою — last */
+  phone?: Record<string, PhoneLook>;
   /** Ряд фото перед кінцівкою */
   last?: Photo[];
   end: { field: 'yellow' | 'orange' | 'violet' | 'blue'; art: 'boar' | 'svidomist' | 'dukhovnist' | 'hearts' | 'proaktyvnist'; contact?: boolean };
@@ -80,6 +93,12 @@ export const LOOKS: Record<string, PageLook> = {
       'Чим займаємося': [place('cheremosh', 2), place('kychera', 2), place('cheremosh', 3)],
       'Так, вони їдять': [place('halytske-podviria', 5), place('prypochivok', 5)],
     },
+    phone: {
+      'Молодші, 9–12 років': { field: 'yellow' },
+      'Підлітки, 13–18 років': { field: 'orange' },
+      'Чим займаємося': { rows: 'rail' },
+      'Так, вони їдять': { rows: 'pair' },
+    },
     end: { field: 'blue', art: 'dukhovnist' },
   },
   'oplata-i-transfer': {
@@ -93,6 +112,11 @@ export const LOOKS: Record<string, PageLook> = {
       Трансфер: 'route',
     },
     photos: { 'Оплачується окремо': [place('smerekova-khata', 3), place('bilyi-kin', 2), place('cheremosh', 1)] },
+    phone: {
+      'Що входить у ціну': { marks: 'check' },
+      'Оплачується окремо': { marks: 'plus', rows: 'tallLeft' },
+      'Що взяти із собою': { marks: 'box' },
+    },
     end: { field: 'orange', art: 'proaktyvnist' },
   },
   'yak-zabroniuvaty': {
@@ -109,6 +133,7 @@ export const LOOKS: Record<string, PageLook> = {
     second: place('halytske-podviria', 4),
     art: 'questions',
     sections: {},
+    phone: { last: { rows: 'tallRight' } },
     last: [place('cheremosh', 4), place('halytske-podviria', 3), place('prypochivok', 4)],
     end: { field: 'orange', art: 'hearts' },
   },
@@ -122,6 +147,11 @@ export const LOOKS: Record<string, PageLook> = {
       'Як це відбувається': 'hearts',
     },
     photos: { 'Як це відбувається': [cover('halytske-podviria'), place('kolyba', 1), place('smerekova-khata', 1)] },
+    phone: {
+      'Дитина їде разом з усіма': { marks: 'lead', field: 'yellow' },
+      'Як це відбувається': { rows: 'rail' },
+      'Бізнесам і партнерам': { marks: 'check' },
+    },
     end: { field: 'blue', art: 'boar', contact: true },
   },
   komanda: {

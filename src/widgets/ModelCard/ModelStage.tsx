@@ -15,13 +15,14 @@ type Props = {
   active: boolean;
   dragRef?: RefObject<DragState>;
   distance?: number;
+  onReady?: () => void;
 };
 
-export default function ModelStage({ sceneKey, spin, night, active, dragRef, distance }: Props) {
+export default function ModelStage({ sceneKey, spin, night, active, dragRef, distance, onReady }: Props) {
   const Scene = sceneKey.startsWith('house/') ? HOUSE_SCENES[sceneKey.slice(6)] : VALUE_SCENES[sceneKey];
   if (!Scene) return null;
   return (
-    <Stage3D sceneKey={sceneKey} spin={spin} night={night} active={active} dragRef={dragRef} distance={distance}>
+    <Stage3D sceneKey={sceneKey} spin={spin} night={night} active={active} dragRef={dragRef} distance={distance} onReady={onReady}>
       <Scene key={sceneKey} />
     </Stage3D>
   );

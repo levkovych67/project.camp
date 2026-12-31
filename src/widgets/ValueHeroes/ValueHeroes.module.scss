@@ -37,6 +37,10 @@
   @media (max-width: 860px) {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+
+    &:nth-child(even) .photo {
+      order: -1;
+    }
   }
 }
 
@@ -137,7 +141,7 @@
   text-decoration: none;
   @include press;
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: var(--berry);
     }
@@ -241,7 +245,7 @@
     right: 12px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: color-mix(in srgb, var(--stage-ink) 26%, transparent);
     }
@@ -311,7 +315,7 @@
   cursor: pointer;
   @include press;
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled) {
       background: var(--ink);
       color: var(--ground);

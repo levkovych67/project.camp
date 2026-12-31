@@ -70,7 +70,7 @@
   text-decoration: none;
   @include press;
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background: var(--ink);
       color: var(--ground);

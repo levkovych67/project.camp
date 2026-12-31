@@ -121,7 +121,7 @@ export default async function HomePage() {
           {FEED_PHOTOS.map((photo) => (
             <li key={photo.src.src} data-wide={photo.wide}>
               <Image src={photo.src} alt={photo.alt} placeholder="blur" unoptimized />
-              {photo.doodle === 'boar' && <BoarMark className={styles.feedBoar} weight={9} painted />}
+              {photo.doodle === 'boar' && <BoarMark className={styles.feedBoar} weight={9} painted sticker />}
               {photo.doodle === 'hearts' && <Doodle kind="hearts" className={styles.feedDoodle} />}
             </li>
           ))}

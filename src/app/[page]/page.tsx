@@ -36,20 +36,20 @@ export default async function ContentRoute({ params }: Props) {
       {rest.length > 0 && (
         <div className={styles.sections}>
           {rest.map((block, i) => (
-            <Section key={block.heading ?? i} block={block} look={look.sections[block.heading ?? '']} photos={look.photos?.[block.heading ?? '']} />
+            <Section key={block.heading ?? i} block={block} look={look.sections[block.heading ?? '']} phone={look.phone?.[block.heading ?? '']} photos={look.photos?.[block.heading ?? '']} />
           ))}
         </div>
       )}
       {look.last && (
         <div className={styles.last}>
-          <PhotoRows photos={look.last} />
+          <PhotoRows photos={look.last} phone={look.phone?.last?.rows} />
         </div>
       )}
       <aside className={styles.end} data-field={look.end.field}>
         <p>{look.end.contact ? 'Напишіть нам' : 'Ну що, їде?'}</p>
         {look.end.contact ? <a href={SITE.telegram}>Відкрити Telegram</a> : <Link href="/#obraty">Обрати табір</Link>}
         {look.end.art === 'boar' ? (
-          <BoarMark className={styles.endBoar} weight={9} painted />
+          <BoarMark className={styles.endBoar} weight={9} painted sticker />
         ) : (
           <Doodle kind={look.end.art} className={styles.endArt} />
         )}

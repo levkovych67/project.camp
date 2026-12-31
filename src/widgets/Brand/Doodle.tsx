@@ -72,8 +72,10 @@ const DOODLES: Record<string, ReactNode> = {
 };
 
 export const Doodle = ({ kind, className }: { kind: string; className?: string }) => (
-  <svg className={className} viewBox="0 0 300 400" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <g className={styles.halo}>{DOODLES[kind]}</g>
-    {DOODLES[kind]}
+  <svg className={className} viewBox="0 0 300 400" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-sticker>
+    <g className={styles.art} data-art>
+      <g className={styles.halo}>{DOODLES[kind]}</g>
+      {DOODLES[kind]}
+    </g>
   </svg>
 );

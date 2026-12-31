@@ -18,3 +18,10 @@
     cursor: grabbing;
   }
 }
+
+.waiting {
+  position: absolute;
+  inset: 25%;
+  width: 50%;
+  height: 50%;
+}
