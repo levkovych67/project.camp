@@ -95,6 +95,17 @@ const span = (values: number[]): string => {
   return min === max ? String(min) : `${min}–${max}`;
 };
 
+/** Вікові групи заїздів: «9–12 і 13–18 років». Групи, що перетинаються (13–17 і 13–18), зливаються в одну */
+const ageGroups = (shifts: ShiftView[]): string => {
+  const groups: { min: number; max: number }[] = [];
+  for (const { min, max } of shifts.map((s) => s.ages).sort((a, b) => a.min - b.min)) {
+    const last = groups.at(-1);
+    if (last && min <= last.max) last.max = Math.max(last.max, max);
+    else groups.push({ min, max });
+  }
+  return `${groups.map((g) => `${g.min}–${g.max}`).join(' і ')} років`;
+};
+
 export const BookingWizard = ({ value, model, photo, donePhoto, places, locations, shifts, pricing, today, initialLocation, hasDemoShifts }: Props) => {
   const storageKey = `pt-draft-${value.slug}`;
   const [draft, setDraft] = useState<Draft>({ ...EMPTY, ...(initialLocation && { location: initialLocation, step: 1 }) });
@@ -177,6 +188,18 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
       return { kind, text: `На початок зміни буде ${age}, але ${shift.ages.min} виповниться протягом двох місяців. Заявку підтвердить менеджер.` };
     }
     return { kind, text: `Цей заїзд для ${shift.ages.min}–${shift.ages.max} років, а дитині на початок зміни буде ${age}.` };
+  };
+
+  /** Вік не підходить: ведемо туди, де є заїзд для цієї дитини, а не лишаємо саму відмову */
+  const wayOut = (child: Child): ReactNode => {
+    const fits = shifts.filter((s) => s.seatsLeft > 0 && ageVerdict(child.birth, s.start, s.ages) === 'ok');
+    if (!fits.length) return <a href={SITE.telegram}>У цій путівці немає заїздів для цього віку. Спитати менеджера</a>;
+    const here = fits.some((s) => s.location === draft.location);
+    return (
+      <button type="button" className={styles.secondary} onClick={() => { setErrors({}); goTo(here ? 1 : 0); }}>
+        {here ? 'Обрати інші дати' : 'Обрати іншу локацію'}
+      </button>
+    );
   };
 
   const validate = (step: number): Errors => {
@@ -391,7 +414,7 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
           <h2 id="step-location" tabIndex={-1} className={styles.stepTitle}>
             Оберіть локацію
           </h2>
-          <p className={styles.stepLead}>Далі покажемо її дати, вік і вільні місця.</p>
+          <p className={styles.stepLead}>Далі покажемо її дати й вільні місця.</p>
           <div className={styles.houses}>
             {locations.map((l) => {
               const own = shifts.filter((s) => s.location === l.slug);
@@ -404,12 +427,13 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
                     </p>
                   </Place>
                   <p className={styles.houseAbout}>{l.about}</p>
-                  <ul className={styles.chips}>
-                    <li>до {l.capacity} дітей</li>
-                    {l.amenities.slice(0, 3).map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
+                  <p className={styles.houseFacts}>
+                    {own.length > 0 && <strong>{ageGroups(own)}</strong>}
+                    {/* Рядок, а не капсули: округле на цьому сайті натискається */}
+                    <span>
+                      до {l.capacity} дітей, {l.amenities.slice(0, 3).map((x) => x.replace(/^[А-ЯІЇЄҐ]/, (ch) => ch.toLowerCase())).join(', ')}
+                    </span>
+                  </p>
                   <button
                     type="button"
                     className={styles.primary}
@@ -529,7 +553,9 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
               <div className={styles.kids}>
                 {draft.children.map((child, i) => {
                   const note = childNote(child);
-                  const birthError = errors[`children.${i}.birth`];
+                  // Поки рік дописують, дата вже «справжня», але ще не та: про вік мовчимо
+                  const wrongAge = note?.kind === 'no' && child.birth > '1990' ? note.text : undefined;
+                  const birthError = errors[`children.${i}.birth`] ?? wrongAge;
                   return (
                     <fieldset key={i} className={styles.kid}>
                       <legend>{draft.children.length > 1 ? `Дитина ${i + 1}` : 'Дитина'}</legend>
@@ -539,7 +565,8 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
                       <Field label="Дата народження" error={birthError}>
                         <input type="date" value={child.birth} max={today} onChange={(e) => setChild(i, { birth: e.target.value })} />
                       </Field>
-                      {note && !birthError && (
+                      {wrongAge && <div className={styles.wayOut}>{wayOut(child)}</div>}
+                      {note && note.kind !== 'no' && !birthError && (
                         <p className={styles.verdict} data-kind={note.kind} role="status">
                           {note.text}
                         </p>
@@ -653,6 +680,16 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
                   {draft.parent.name.trim()}, <span className={styles.whole}>{normalizePhone(draft.parent.phone)}</span>
                 </dd>
               </div>
+              {[
+                ['Пошта', draft.parent.email],
+                ['Telegram', draft.parent.telegram],
+                ['Важливо знати', draft.comment],
+              ].map(([label, text]) => text.trim() && (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className={styles.typed}>{text.trim()}</dd>
+                </div>
+              ))}
             </dl>
             <div>
               <dl className={styles.bill}>
@@ -686,9 +723,16 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
       <footer className={styles.nav}>
         {draft.step > 0 && draft.step < 4 && location && (
           <p className={styles.chosen}>
-            <strong>{location.name}</strong>
-            {shift && <span className={styles.whole}>{formatRange(shift.start, shift.end)}</span>}
+            <strong data-place>{location.name}</strong>
+            {shift && <span>{formatRange(shift.start, shift.end)}</span>}
+            {shift && <span className={styles.whole}>{shift.ages.min}–{shift.ages.max} років</span>}
             {totals && <span className={styles.whole}>{formatUAH(totals.total)}</span>}
+          </p>
+        )}
+        {draft.step === 4 && totals && (
+          <p className={styles.chosen} data-total>
+            <span>Разом</span>
+            <strong className={styles.whole}>{formatUAH(totals.total)}</strong>
           </p>
         )}
         {draft.step > 0 && (
