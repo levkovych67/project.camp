@@ -31,6 +31,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      # setup-buildx тягне цей образ лише раз і падає від короткого збою зв'язку з Docker Hub
+      - name: Fetch the builder image, with retries
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            docker pull -q moby/buildkit:buildx-stable-1 && exit 0
+            echo "Docker Hub did not answer, attempt $attempt of 6"
+            sleep 15
+          done
+          exit 1
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
         with:
