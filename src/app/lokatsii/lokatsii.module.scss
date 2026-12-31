@@ -378,6 +378,10 @@ $narrow: 860px;
   width: 100%;
   list-style: none;
 
+  @media (max-width: 359px) {
+    columns: 1;
+  }
+
   li {
     position: relative;
     break-inside: avoid;
