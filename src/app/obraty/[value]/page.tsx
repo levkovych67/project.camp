@@ -10,7 +10,7 @@ import { variantOf } from '@/widgets/models/registry';
 
 export const dynamic = 'force-dynamic';
 
-type Props = { params: Promise<{ value: string }>; searchParams: Promise<{ l?: string }> };
+type Props = { params: Promise<{ value: string }>; searchParams: Promise<{ l?: string; s?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { value: slug } = await params;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ChoosePage({ params, searchParams }: Props) {
-  const [{ value: slug }, { l }] = await Promise.all([params, searchParams]);
+  const [{ value: slug }, { l, s }] = await Promise.all([params, searchParams]);
   const value = catalog.values.find((v) => v.slug === slug);
   if (!value) notFound();
   const [shifts, choices] = await Promise.all([upcomingShifts(value.locations), readModelChoices()]);
@@ -35,6 +35,7 @@ export default async function ChoosePage({ params, searchParams }: Props) {
       pricing={catalog.pricing}
       today={today()}
       initialLocation={l && value.locations.includes(l) ? l : undefined}
+      initialShift={shifts.find((x) => x.id === s && x.location === l && x.seatsLeft > 0)?.id}
       hasDemoShifts={shifts.some((s) => s.source === 'demo')}
     />
   );

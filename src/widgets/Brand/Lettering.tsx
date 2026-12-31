@@ -55,6 +55,8 @@ const GLYPHS: Record<string, Glyph> = {
 };
 
 const COLORS = ['var(--color-accent)', 'var(--color-marker-yellow)', 'var(--color-marker-blue)', 'var(--color-marker-violet)'];
+// Літера кольору самого поля зникла б, лишивши тонкий контур: на своєму полі її місце займає біла
+const FIELD_INK: Record<string, string> = { '#FFC53D': COLORS[1], '#1FAEBD': COLORS[2], '#9165F7': COLORS[3] };
 // Нерівність руки: зсув, нахил і зріст літери беруться по колу, тож напис щоразу однаковий
 const DROP = [0, 7, -5, 4, -2, 8, -6];
 const TILT = [-4, 3, -2, 5, -5, 2, 4];
@@ -65,9 +67,10 @@ const SPACE = 40;
 const LINE = 132;
 const PAD = 22;
 
-type Props = { lines: string[]; className?: string; /** Зсув кольору першої літери */ tint?: number };
+type Props = { lines: string[]; className?: string; /** Зсув кольору першої літери */ tint?: number; /** Колір поля під написом (stage цінності) */ on?: string };
 
-const Lettering = ({ lines, className, tint = 0 }: Props) => {
+const Lettering = ({ lines, className, tint = 0, on }: Props) => {
+  const colors = COLORS.map((c) => (on && c === FIELD_INK[on] ? 'var(--ground)' : c));
   let n = 0;
   let width = 0;
   const letters = lines.flatMap((line, row) => {
@@ -81,7 +84,7 @@ const Lettering = ({ lines, className, tint = 0 }: Props) => {
       if (!glyph) throw new Error(`Літери «${char}» немає в наборі Lettering`);
       const i = n++;
       const grow = GROW[i % GROW.length];
-      const at = { key: i, d: glyph.d, color: COLORS[(i + tint) % COLORS.length] };
+      const at = { key: i, d: glyph.d, color: colors[(i + tint) % colors.length] };
       const move = `translate(${x} ${row * LINE + DROP[i % DROP.length]}) rotate(${TILT[i % TILT.length]} ${glyph.w / 2} 50) translate(0 ${50 - 50 * grow}) scale(1 ${grow})`;
       x += glyph.w + GAP;
       width = Math.max(width, x - GAP);

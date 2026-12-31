@@ -14,7 +14,7 @@ import {
 import type { Quote } from '@/entities/camp/logic';
 import type { CampValue, LocationView, Pricing, ShiftView } from '@/entities/camp/types';
 import type { Photo } from '@/shared/brand/photos';
-import { SITE } from '@/shared/site';
+import { DEMO_NOTICE, SITE } from '@/shared/site';
 import { BoarStage } from '@/widgets/BoarStage/BoarStage';
 import { Doodle } from '@/widgets/Brand/Doodle';
 import { DrawnTitle } from '@/widgets/Brand/Lettering';
@@ -38,6 +38,8 @@ type Props = {
   pricing: Pricing;
   today: string;
   initialLocation?: string;
+  /** Заїзд, обраний ще на сторінці бази */
+  initialShift?: string;
   hasDemoShifts: boolean;
 };
 
@@ -106,9 +108,9 @@ const ageGroups = (shifts: ShiftView[]): string => {
   return `${groups.map((g) => `${g.min}–${g.max}`).join(' і ')} років`;
 };
 
-export const BookingWizard = ({ value, model, photo, donePhoto, places, locations, shifts, pricing, today, initialLocation, hasDemoShifts }: Props) => {
+export const BookingWizard = ({ value, model, photo, donePhoto, places, locations, shifts, pricing, today, initialLocation, initialShift, hasDemoShifts }: Props) => {
   const storageKey = `pt-draft-${value.slug}`;
-  const [draft, setDraft] = useState<Draft>({ ...EMPTY, ...(initialLocation && { location: initialLocation, step: 1 }) });
+  const [draft, setDraft] = useState<Draft>({ ...EMPTY, ...(initialLocation && { location: initialLocation, shift: initialShift, step: 1 }) });
   const [errors, setErrors] = useState<Errors>({});
   /** Лічильник невдалих спроб: кожна веде до першої помилки на екрані */
   const [failed, setFailed] = useState(0);
@@ -466,7 +468,7 @@ export const BookingWizard = ({ value, model, photo, donePhoto, places, location
           </h2>
           {hasDemoShifts && (
             <p className={styles.demo}>
-              Розклад тестовий: справжній поки лише заїзд 4–10 січня 2027 зі старого сайту. Решта дат — для перевірки сценарію.
+              {DEMO_NOTICE}
             </p>
           )}
           <div className={styles.dates}>

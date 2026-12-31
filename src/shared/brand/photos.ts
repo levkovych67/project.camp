@@ -42,3 +42,10 @@ export const PAGE_PHOTOS: Record<string, Photo> = {
   prohrama: { src: pageProgram, alt: 'Ранкове заняття на галявині в горах' },
   'pro-nas': { src: pageAbout, alt: 'Учасники табору тримають вирізані літери з назвою табору' },
 };
+
+/** Фото стрічки за частиною назви файлу */
+export const feedPhoto = (part: string): Photo => {
+  const photo = FEED_PHOTOS.find((p) => p.src.src.includes(part));
+  if (!photo) throw new Error(`Немає фото «${part}» у стрічці`);
+  return photo;
+};

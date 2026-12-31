@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { catalog, locationStage, locationViews, upcomingShifts } from '@/server/repo';
 import { plural } from '@/entities/camp/logic';
-import { HERO_PHOTO } from '@/shared/brand/photos';
+import { feedPhoto } from '@/shared/brand/photos';
 import { placeCover } from '@/shared/brand/places';
 import { DrawnTitle } from '@/widgets/Brand/Lettering';
 import { ModelView } from '@/widgets/ModelCard/ModelView';
@@ -18,6 +18,10 @@ export const dynamic = 'force-dynamic';
 
 const LEAD =
   "Проєкт Табір не має однієї постійної бази. Ми обираємо місця під конкретні зміни й перед сезоном перевіряємо їх самі: кімнати, душі, територію, кухню, воду, зв'язок і медичну допомогу поруч.";
+
+const NEXT_PHOTO = feedPhoto('feed-fern');
+/** Зимові обкладинки не зустрічають першими: їх переставлено в кінець */
+const WINTER = ['bilyi-kin', 'kryvopilska-khyzha'];
 
 export default async function LocationsPage() {
   const shifts = await upcomingShifts();
@@ -31,7 +35,7 @@ export default async function LocationsPage() {
       </header>
 
       <div className={styles.grid}>
-        {locationViews().map((l) => {
+        {locationViews().sort((a, b) => WINTER.indexOf(a.slug) - WINTER.indexOf(b.slug)).map((l) => {
           const href = `/lokatsii/${l.slug}`;
           const count = shifts.filter((s) => s.location === l.slug).length;
           const values = catalog.values.filter((v) => v.locations.includes(l.slug));
@@ -65,7 +69,11 @@ export default async function LocationsPage() {
               <p>
                 до {l.capacity} дітей, {count} {plural(count, ['заїзд', 'заїзди', 'заїздів'])}
               </p>
+              <Link className={styles.more} href={href} aria-label={`Фото й дати: ${l.name}`}>
+                Фото й дати
+              </Link>
               <p className={styles.values}>
+                <span>Обрати путівку:</span>
                 {values.map((v) => (
                   <Link key={v.slug} href={`/obraty/${v.slug}?l=${l.slug}`} aria-label={`${v.title}: обрати путівку на локацію «${l.name}»`}>
                     {v.title}
@@ -76,7 +84,7 @@ export default async function LocationsPage() {
           );
         })}
         <aside className={styles.next}>
-          <Image src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} placeholder="blur" unoptimized />
+          <Image src={NEXT_PHOTO.src} alt={NEXT_PHOTO.alt} placeholder="blur" unoptimized />
           <div>
             <p>Спершу цінність, потім локація</p>
             <Link className={styles.primary} href="/#obraty">

@@ -1,7 +1,7 @@
 // src/app/[page]/looks.ts
 // Вигляд кожної текстової сторінки: перший екран, подача розділів і кінцівка. Самі тексти — shared/content/pages.ts;
 // розділ, якого тут немає, показується звичайним списком чи абзацом. Задум — .design/vnutrishni.md.
-import { FEED_PHOTOS, HERO_PHOTO, PAGE_PHOTOS, VALUE_PHOTOS } from '@/shared/brand/photos';
+import { feedPhoto as feed, HERO_PHOTO, PAGE_PHOTOS, VALUE_PHOTOS } from '@/shared/brand/photos';
 import type { Photo } from '@/shared/brand/photos';
 import { CAMP_PHOTOS, PLACE_PHOTOS, placeCover } from '@/shared/brand/places';
 import type { PhoneRows } from './PhotoRows';
@@ -51,12 +51,6 @@ export type PageLook = {
   /** Ряд фото перед кінцівкою */
   last?: Photo[];
   end: { field: 'yellow' | 'orange' | 'violet' | 'blue'; art: 'boar' | 'svidomist' | 'dukhovnist' | 'hearts' | 'proaktyvnist'; contact?: boolean };
-};
-
-const feed = (part: string): Photo => {
-  const photo = FEED_PHOTOS.find((p) => p.src.src.includes(part));
-  if (!photo) throw new Error(`Немає фото «${part}» у стрічці`);
-  return photo;
 };
 
 /** Фото бази за номером із назви файлу, від одиниці */
@@ -157,8 +151,8 @@ export const LOOKS: Record<string, PageLook> = {
   komanda: {
     opening: 'split',
     drawn: ['Хто робить', 'Проєкт Табір'],
-    photo: VALUE_PHOTOS.dukhovnist,
-    art: 'boar',
+    // Без малюнка: обличчя стоять під самим краєм, вепр закривав би одне з них
+    photo: feed('feed-shawls'),
     sections: { 'Кілька людей із команди': 'roster' },
     last: [CAMP_PHOTOS.dog, place('prypochivok', 3), place('kychera', 3)],
     end: { field: 'yellow', art: 'svidomist' },

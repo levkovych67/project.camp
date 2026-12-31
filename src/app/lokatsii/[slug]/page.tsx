@@ -7,15 +7,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formatRange, formatUAH } from '@/entities/camp/logic';
 import { catalog, locationStage, locationViews, upcomingShifts } from '@/server/repo';
-import { HERO_PHOTO, VALUE_PHOTOS } from '@/shared/brand/photos';
+import { feedPhoto, VALUE_PHOTOS } from '@/shared/brand/photos';
 import { PLACE_PHOTOS, placeCover } from '@/shared/brand/places';
-import { SITE } from '@/shared/site';
+import { DEMO_NOTICE, SITE } from '@/shared/site';
 import { Doodle } from '@/widgets/Brand/Doodle';
 import { DrawnTitle } from '@/widgets/Brand/Lettering';
 import { ModelView } from '@/widgets/ModelCard/ModelView';
 import { PhotoRows } from '../../[page]/PhotoRows';
 import { tidy } from '../../[page]/tidy';
 import styles from '../lokatsii.module.scss';
+
+const RIDGE = feedPhoto('feed-ridge');
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +71,7 @@ export default async function LocationPage({ params }: Props) {
           </ul>
           {/* Одна путівка — одразу до вибору дат, дві — спершу до вибору між ними */}
           <Link className={styles.primary} href={values.length === 1 ? bookingHref(values[0].slug) : '#putivky'}>
-            Обрати цю локацію
+            {values.length === 1 ? 'Обрати цю локацію' : 'Обрати путівку'}
           </Link>
         </div>
       </div>
@@ -83,6 +85,7 @@ export default async function LocationPage({ params }: Props) {
 
       <section className={styles.schedule}>
         <h2>Заїзди на цій локації</h2>
+        {shifts.some((s) => s.source === 'demo') && <p className={styles.demo}>{DEMO_NOTICE}</p>}
         {shifts.length ? (
           <ul className={styles.shifts}>
             {shifts.map((s) => (
@@ -96,6 +99,18 @@ export default async function LocationPage({ params }: Props) {
                   {s.seatsLeft === 0 ? 'місць немає' : s.seatsLeft <= 10 ? `лишилось ${s.seatsLeft}` : 'є місця'}
                 </span>
                 <strong className={styles.shiftPrice}>{formatUAH(s.price)}</strong>
+                {/* Заїзд спільний для обох путівок бази, тож обирають і дату, і путівку одним дотиком */}
+                <span className={styles.shiftPick}>
+                  {s.seatsLeft > 0 &&
+                    values.map((v) => (
+                      <Link
+                        key={v.slug}
+                        href={`${bookingHref(v.slug)}&s=${s.id}`}
+                        aria-label={`Обрати ${formatRange(s.start, s.end)}, путівка «${v.title}»`}>
+                        {values.length === 1 ? 'Обрати' : v.title}
+                      </Link>
+                    ))}
+                </span>
               </li>
             ))}
           </ul>
@@ -119,14 +134,14 @@ export default async function LocationPage({ params }: Props) {
                 </div>
                 <div className={styles.tripText}>
                   <h3>
-                    <DrawnTitle lines={[v.title]} tint={v.title.length} className={styles.tripName} />
+                    <DrawnTitle lines={[v.title]} tint={v.title.length} on={v.stage} className={styles.tripName} />
                   </h3>
                   <p>{tidy(v.pitch)}</p>
                   <Link className={styles.choose} href={bookingHref(v.slug)} aria-label={`Обрати путівку «${v.title}» на локацію «${location.name}»`}>
                     Обрати
                   </Link>
                 </div>
-                {values.length === 1 && <Image className={styles.tripExtra} src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} placeholder="blur" unoptimized />}
+                {values.length === 1 && <Image className={styles.tripExtra} src={RIDGE.src} alt={RIDGE.alt} placeholder="blur" unoptimized />}
               </article>
             );
           })}

@@ -208,11 +208,33 @@ $narrow: 860px;
   }
 }
 
-.values {
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.demo {
+  width: fit-content;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-tile);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.values,
+.shiftPick {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-top: 8px;
+
+  span {
+    color: var(--muted);
+  }
 
   a {
     display: inline-flex;
@@ -233,6 +255,20 @@ $narrow: 860px;
         color: var(--ground);
       }
     }
+  }
+}
+
+.values span {
+  @media (max-width: 640px) {
+    flex-basis: 100%;
+  }
+}
+
+.shiftPick {
+  justify-content: flex-end;
+
+  @media (max-width: 1100px) {
+    justify-content: flex-start;
   }
 }
 
@@ -386,15 +422,15 @@ $narrow: 860px;
 
   li {
     display: grid;
-    grid-template-columns: minmax(0, 9fr) minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) auto;
-    align-items: baseline;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr) auto minmax(290px, auto);
+    align-items: center;
     gap: 2px 20px;
     padding-block: 18px;
     border-bottom: 1px solid var(--line);
 
     // На телефоні дата й ціна тримають верхній рядок, решта — під датою
     @media (max-width: 1100px) {
-      grid-template: 'date price' auto 'name ages' auto 'seats seats' auto / minmax(0, 1fr) auto;
+      grid-template: 'date price' auto 'name ages' auto 'seats seats' auto 'pick pick' auto / minmax(0, 1fr) auto;
     }
   }
 
@@ -440,6 +476,15 @@ $narrow: 860px;
 
   .shiftSeats {
     grid-area: seats;
+  }
+
+  .shiftPick {
+    grid-area: pick;
+    margin-top: 10px;
+
+    &:empty {
+      display: none;
+    }
   }
 }
 
