@@ -44,7 +44,6 @@ import cheremosh4 from './places/cheremosh-4.webp';
 import cheremosh5 from './places/cheremosh-5.webp';
 import polonyna1 from './places/polonyna-1.webp';
 import polonyna2 from './places/polonyna-2.webp';
-import polonyna3 from './places/polonyna-3.webp';
 import campDog from './places/camp-dog.webp';
 import campSnow from './places/camp-snow.webp';
 import campRoad from './places/camp-road.webp';
@@ -119,7 +118,6 @@ export const PLACE_PHOTOS: Record<string, Photo[]> = {
   polonyna: [
     { src: polonyna1, alt: 'Дорога на полонину, внизу Карпати' },
     { src: polonyna2, alt: "Намет на дерев'яному помості біля лісу" },
-    { src: polonyna3, alt: "Розмальовані дерев'яні кабінки серед ялин" },
   ],
 };
 
