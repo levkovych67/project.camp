@@ -30,7 +30,7 @@ export default async function ModelsPage() {
                   sceneKey={`${value.slug}/${variant.key}`}
                   label={variant.title}
                   stage={value.stage}
-                  spin={variant.spin}
+                  spin="sway"
                   night={value.slug === 'dukhovnist'}
                 />
                 <figcaption>

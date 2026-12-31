@@ -11,6 +11,13 @@ export const SITE = {
   hours: 'щодня 9:00–20:00',
 };
 
+// Лічильники зняті з публічних профілів 31 грудня 2026, округлені вниз
+export const SOCIALS = [
+  { icon: 'tiktok', name: 'TikTok', href: SITE.tiktok, followers: '233 тис. стежать' },
+  { icon: 'instagram', name: 'Instagram', href: SITE.instagram, followers: '50 тис. стежать' },
+  { icon: 'telegram', name: 'Telegram', href: SITE.telegram, followers: 'пишіть менеджеру' },
+] as const;
+
 export const NAV = [
   { href: '/#obraty', label: 'Обрати табір' },
   { href: '/lokatsii', label: 'Локації' },

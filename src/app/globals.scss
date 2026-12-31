@@ -1,15 +1,18 @@
 // src/app/globals.scss
-// Токени сайту. Тло — ранковий туман над полониною, текст — темна смерека; яскравий колір мають лише 3D-сцени.
-:root {
-  --ground: #edf2ec;
-  --surface: #ffffff;
-  --ink: #15231c;
-  --spruce: #1f5a3e;
-  --muted: #52635a;
-  --line: #d3ddd4;
-  --line-strong: #9fb0a4;
-  --alert: #b42318;
-  --page: 1240px;
+// Токени живуть у DESIGN.md, звідти експортовані в tokens.css. Тут — короткі імена, якими користуються стилі.
+@use './tokens.css';
+
+html:root {
+  --font-display: var(--font-geologica), system-ui, sans-serif;
+  --ground: var(--color-bg);
+  --surface: var(--color-surface);
+  --ink: var(--color-text);
+  --berry: var(--color-link);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --alert: var(--color-danger);
+  --page: var(--space-content-max);
   --gutter: clamp(16px, 4vw, 40px);
 }
 
@@ -29,7 +32,7 @@ html {
 body {
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 350;
   font-size: 1.0625rem;
   line-height: 1.5;
@@ -43,11 +46,25 @@ main {
 }
 
 a {
-  color: var(--spruce);
+  color: var(--berry);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 :focus-visible {
-  outline: 3px solid var(--spruce);
+  outline: 3px solid var(--berry);
   outline-offset: 2px;
 }
 

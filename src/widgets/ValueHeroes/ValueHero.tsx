@@ -1,25 +1,31 @@
 // src/widgets/ValueHeroes/ValueHero.tsx
 // Блок однієї цінності на головній — адаптація героя колекції YEDRIL (HeroBlock): зліва назва, формулювання
-// цінності та кнопка «Обрати», справа 3D-сцена. Замість колекції товарів — добірка поїздок: локації, заїзди, ціна.
+// цінності та кнопка «Обрати», справа 3D-сцена. Замість колекції товарів — добірка поїздок: назви локацій і кількість заїздів.
 // У режимі вибору (picker, лише локально) сцену гортають свайпом між трьома варіантами моделі й закріплюють один.
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
-import { formatUAH, plural } from '@/entities/camp/logic';
+import { plural } from '@/entities/camp/logic';
 import type { CampValue } from '@/entities/camp/types';
+import type { Photo } from '@/shared/brand/photos';
+import { Lettering } from '@/widgets/Brand/Lettering';
+import { Doodle } from '@/widgets/Brand/Doodle';
 import type { DragState } from '@/widgets/Stage3D/Stage3D';
 import type { ModelVariant } from '@/widgets/models/registry';
 import styles from './ValueHeroes.module.scss';
 
 const ValueStage = dynamic(() => import('./ValueStage'), { ssr: false });
 
-export type ValueStats = { locations: number; shifts: number; fromPrice: number | null };
+export type ValueStats = { locations: string[]; shifts: number };
 
 type Props = {
   value: CampValue;
+  /** Фото зі зміни поруч зі сценою */
+  photo: Photo;
   stats: ValueStats;
   variants: ModelVariant[];
   /** Ключ закріпленого варіанта моделі */
@@ -32,7 +38,7 @@ type Props = {
 const SWIPE = 48; // px до перемикання варіанта
 const SENSITIVITY = 0.01; // рад на піксель у режимі обертання
 
-export const ValueHero = ({ value, stats, variants, chosen, picker, titleTag = 'h2' }: Props) => {
+export const ValueHero = ({ value, photo, stats, variants, chosen, picker, titleTag = 'h2' }: Props) => {
   const TitleTag = titleTag;
   const startIndex = Math.max(0, variants.findIndex((v) => v.key === chosen));
   const [index, setIndex] = useState(startIndex);
@@ -115,26 +121,21 @@ export const ValueHero = ({ value, stats, variants, chosen, picker, titleTag = '
     }
   };
 
-  const facts = [
-    `${stats.locations} ${plural(stats.locations, ['локація', 'локації', 'локацій'])}`,
-    `${stats.shifts} ${plural(stats.shifts, ['заїзд', 'заїзди', 'заїздів'])}`,
-    ...(stats.fromPrice ? [`від ${formatUAH(stats.fromPrice)}`] : []),
-  ];
-
   return (
     <section
       id={value.slug}
       className={styles.hero}
       style={{ '--stage': value.stage, '--stage-ink': value.ink } as CSSProperties}>
       <div className={styles.text}>
-        <TitleTag className={styles.title}>{value.title}</TitleTag>
+        <TitleTag className={styles.title}>
+          <Lettering lines={[value.title]} tint={value.title.length} className={styles.lettering} />
+          <span className="visually-hidden">{value.title}</span>
+        </TitleTag>
         <p className={styles.quote}>{value.quote}</p>
         <p className={styles.pitch}>{value.pitch}</p>
-        <ul className={styles.facts}>
-          {facts.map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
+        <p className={styles.facts}>
+          <strong>{stats.locations.join(', ')}</strong> {stats.shifts} {plural(stats.shifts, ['заїзд', 'заїзди', 'заїздів'])}
+        </p>
         <div className={styles.actions}>
           <Link className={styles.choose} href={`/obraty/${value.slug}`}>
             Обрати
@@ -143,50 +144,56 @@ export const ValueHero = ({ value, stats, variants, chosen, picker, titleTag = '
       </div>
 
       <div className={styles.visual}>
-        <div
-          ref={stage}
-          className={styles.stage}
-          data-picker={picker}
-          data-dragging={shift !== 0}
-          role={picker ? 'group' : 'img'}
-          aria-label={`3D-модель «${variant.title}» для цінності «${value.title}»`}
-          tabIndex={picker ? 0 : undefined}
-          onKeyDown={(e) => {
-            if (!picker) return;
-            if (e.key === 'ArrowRight') go(1);
-            if (e.key === 'ArrowLeft') go(-1);
-          }}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}>
-          <div className={styles.canvas} style={{ transform: `translateX(${shift * 0.6}px)` }}>
-            {near && (
-              <ValueStage
-                value={value.slug}
-                variant={variant.key}
-                spin={variant.spin}
-                night={value.slug === 'dukhovnist'}
-                active={visible}
-                dragRef={dragRef}
-              />
+        <div className={styles.tiles}>
+          <div
+            ref={stage}
+            className={styles.stage}
+            data-picker={picker}
+            data-dragging={shift !== 0}
+            role={picker ? 'group' : 'img'}
+            aria-label={`3D-модель «${variant.title}» для цінності «${value.title}»`}
+            tabIndex={picker ? 0 : undefined}
+            onKeyDown={(e) => {
+              if (!picker) return;
+              if (e.key === 'ArrowRight') go(1);
+              if (e.key === 'ArrowLeft') go(-1);
+            }}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}>
+            <div className={styles.canvas} style={{ transform: `translateX(${shift * 0.6}px)` }}>
+              {near && (
+                <ValueStage
+                  value={value.slug}
+                  variant={variant.key}
+                  spin="sway"
+                  night={value.slug === 'dukhovnist'}
+                  active={visible}
+                  dragRef={dragRef}
+                />
+              )}
+            </div>
+            {picker && (
+              <>
+                <button type="button" className={styles.arrow} data-side="prev" onClick={() => go(-1)} aria-label="Попередній варіант">
+                  ‹
+                </button>
+                <button type="button" className={styles.arrow} data-side="next" onClick={() => go(1)} aria-label="Наступний варіант">
+                  ›
+                </button>
+                <div className={styles.dots} aria-hidden="true">
+                  {variants.map((v, i) => (
+                    <span key={v.key} data-active={i === index} data-saved={v.key === saved} />
+                  ))}
+                </div>
+              </>
             )}
           </div>
-          {picker && (
-            <>
-              <button type="button" className={styles.arrow} data-side="prev" onClick={() => go(-1)} aria-label="Попередній варіант">
-                ‹
-              </button>
-              <button type="button" className={styles.arrow} data-side="next" onClick={() => go(1)} aria-label="Наступний варіант">
-                ›
-              </button>
-              <div className={styles.dots} aria-hidden="true">
-                {variants.map((v, i) => (
-                  <span key={v.key} data-active={i === index} data-saved={v.key === saved} />
-                ))}
-              </div>
-            </>
-          )}
+          <div className={styles.photo}>
+            <Image src={photo.src} alt={photo.alt} placeholder="blur" unoptimized />
+            <Doodle kind={value.slug} className={styles.doodle} />
+          </div>
         </div>
 
         {picker && (

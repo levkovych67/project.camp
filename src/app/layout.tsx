@@ -2,24 +2,36 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Geologica } from 'next/font/google';
+import { headers } from 'next/headers';
 import { Footer } from '@/widgets/Chrome/Footer';
 import { Header } from '@/widgets/Chrome/Header';
+import { SITE } from '@/shared/site';
 import './globals.scss';
 
 // Одна родина на весь сайт: заголовки — з рукописною віссю CRSV, текст — рівний і легкий
 const geologica = Geologica({
   subsets: ['cyrillic', 'latin'],
   axes: ['CRSV', 'SHRP', 'slnt'],
-  variable: '--font-display',
+  variable: '--font-geologica',
   display: 'swap',
 });
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: { default: 'Проєкт Табір — дитячий табір у Карпатах', template: '%s — Проєкт Табір' },
   description: 'Табір для всіх дітей 9–18 років у Карпатах. Оберіть цінність, локацію та дати заїзду.',
+  openGraph: { type: 'website', locale: 'uk_UA', siteName: SITE.name },
+  twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#edf2ec' };
+// Адреса для прев'ю в месенджерах береться із запиту, тому зміна домену не потребує правок у коді
+export async function generateMetadata(): Promise<Metadata> {
+  const request = await headers();
+  const host = request.get('x-forwarded-host') ?? request.get('host');
+  const protocol = request.get('x-forwarded-proto') ?? 'http';
+  return { ...metadata, metadataBase: host ? new URL(`${protocol}://${host}`) : undefined };
+}
+
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

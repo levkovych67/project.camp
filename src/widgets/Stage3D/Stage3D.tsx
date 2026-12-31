@@ -3,10 +3,12 @@
 // Принцип узято з YEDRIL (HeroVisual): модель живе сама, а рука може її докрутити — інерція згасає у власний оберт.
 'use client';
 
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
+import { SceneBoundary } from './SceneBoundary';
+import { inkOutline } from './ink';
 
 export type DragState = { held: boolean; angle: number; velocity: number };
 
@@ -26,10 +28,12 @@ type Props = {
 
 const SPIN = 0.35; // рад/с
 const START = 0.6;
+const INK_WIDTH = 0.022; // товщина контуру в метрах сцени
 
 function Turntable({ children, sceneKey, spin = 'full', dragRef }: Pick<Props, 'children' | 'sceneKey' | 'spin' | 'dragRef'>) {
   const group = useRef<Group>(null);
   const state = useRef({ angle: START, key: '', born: 0 });
+  useLayoutEffect(() => (group.current ? inkOutline(group.current, INK_WIDTH) : undefined), [sceneKey]);
   useFrame(({ clock }, delta) => {
     const table = group.current;
     if (!table) return;
@@ -64,20 +68,22 @@ export default function Stage3D({ children, sceneKey, spin, active = true, night
   // Ближча камера (будиночки) дивиться нижче: у них немає високого неба над островом
   const look = distance < 8 ? 0.35 : 0.85;
   return (
-    <Canvas
-      flat
-      dpr={[1, 1.75]}
-      frameloop={active ? 'always' : 'never'}
-      gl={{ antialias: true, alpha: true }}
-      camera={{ fov: 30, position: [0, look + distance * 0.24, distance] }}
-      onCreated={({ camera }) => camera.lookAt(0, look, 0)}
-      style={{ width: '100%', height: '100%' }}>
-      <hemisphereLight args={night ? ['#B9C2FF', '#2A2B55', 0.75] : ['#FFFFFF', '#C9D3B8', 1.15]} />
-      <directionalLight position={[4, 6, 5]} intensity={night ? 0.9 : 1.9} color={night ? '#C9D2FF' : '#FFFFFF'} />
-      <directionalLight position={[-5, 3, -4]} intensity={night ? 0.3 : 0.6} />
-      <Turntable sceneKey={sceneKey} spin={spin} dragRef={dragRef}>
-        {children}
-      </Turntable>
-    </Canvas>
+    <SceneBoundary>
+      <Canvas
+        flat
+        dpr={[1, 1.75]}
+        frameloop={active ? 'always' : 'never'}
+        gl={{ antialias: true, alpha: true }}
+        camera={{ fov: 30, position: [0, look + distance * 0.24, distance] }}
+        onCreated={({ camera }) => camera.lookAt(0, look, 0)}
+        style={{ width: '100%', height: '100%' }}>
+        <hemisphereLight args={night ? ['#DDE1FF', '#4A4B80', 1.25] : ['#FFFFFF', '#C9D3B8', 1.15]} />
+        <directionalLight position={[4, 6, 5]} intensity={night ? 0.9 : 1.9} color={night ? '#C9D2FF' : '#FFFFFF'} />
+        <directionalLight position={[-5, 3, -4]} intensity={night ? 0.3 : 0.6} />
+        <Turntable sceneKey={sceneKey} spin={spin} dragRef={dragRef}>
+          {children}
+        </Turntable>
+      </Canvas>
+    </SceneBoundary>
   );
 }

@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { NAV, SITE } from '@/shared/site';
+import { BoarMark } from '@/widgets/Brand/BoarMark';
 import styles from './Chrome.module.scss';
 
 export const Header = () => {
@@ -13,6 +14,7 @@ export const Header = () => {
     <header className={styles.header}>
       <div className={styles.headerRow}>
         <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
+          <BoarMark className={styles.brandMark} weight={14} />
           {SITE.name}
         </Link>
         <nav className={styles.nav} data-open={open} aria-label="Розділи сайту">

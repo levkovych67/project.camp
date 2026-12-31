@@ -3,8 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--ground) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--ground);
   border-bottom: 1px solid var(--line);
 }
 
@@ -20,6 +19,9 @@
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-variation-settings: 'CRSV' 1;
   font-size: 1.35rem;
@@ -28,6 +30,11 @@
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.brandMark {
+  height: 46px;
+  width: auto;
 }
 
 .nav {
@@ -43,7 +50,8 @@
     &:hover {
       text-decoration: underline;
       text-underline-offset: 5px;
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--color-accent);
     }
   }
 
@@ -111,8 +119,10 @@
 
 .footerGrid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 32px;
+  --gap: clamp(24px, 4vw, 64px);
+  // Друга колонка стоїть на тій самій лінії, що й фото в блоках вище
+  grid-template-columns: calc((100% - var(--gap)) * 5 / 12) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px var(--gap);
   max-width: var(--page);
   margin-inline: auto;
   padding: 48px var(--gutter);
@@ -130,6 +140,13 @@
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
   }
+}
+
+.footerMark {
+  height: 132px;
+  width: auto;
+  margin-bottom: 16px;
+  color: var(--color-accent);
 }
 
 .footerBrand {
@@ -151,6 +168,18 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.footerContacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
 }
 
 .footerContacts span {

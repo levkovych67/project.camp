@@ -9,7 +9,7 @@ import { useFrame } from '@react-three/fiber';
 import { ExtrudeGeometry, Quaternion, Shape, Vector3 } from 'three';
 import type { Group, Mesh } from 'three';
 import {
-  Ball, Box, Cloud, Cone, Cyl, Fireflies, Flag, Flame, Island, Kid, Mat, Peak, Puffs, Rock, Roof, Spruce, Torus,
+  Ball, Box, Cloud, Cone, Cyl, Fireflies, Flag, Flame, Island, Kid, Mat, Peak, Piglet, Puffs, Rock, Roof, Spruce, Torus,
   Tris, useRipples,
 } from './kit';
 import type { V3 } from './kit';
@@ -34,6 +34,7 @@ function Bird() {
   return (
     <group>
       <Island />
+      <Piglet p={[0.05, 0, 1.14]} s={1.5} ry={0.5} />
       <Peak p={[-0.45, 0, -0.25]} r={0.82} h={1.55} />
       <Peak p={[0.5, 0, -0.45]} r={0.62} h={1.15} c="#7C8B93" ry={0.5} />
       <Peak p={[0.2, 0, 0.5]} r={0.48} h={0.6} c="#8FA98A" snow={false} ry={0.3} />
@@ -88,6 +89,7 @@ function PaperPlane() {
   return (
     <group>
       <Island c="#8ACB6B" />
+      <Piglet p={[-0.45, 0, 0.9]} s={1.7} ry={0.5} />
       <Peak p={[-0.35, 0, -0.3]} r={0.95} h={0.4} c="#74B45C" snow={false} seg={8} />
       <Spruce p={[-0.9, 0, -0.5]} s={0.8} />
       <Spruce p={[-0.45, 0.25, -0.45]} s={0.65} />
@@ -139,6 +141,7 @@ function Kite() {
   return (
     <group>
       <Island c="#86C96A" />
+      <Piglet p={[-0.5, 0, 0.85]} s={1.7} ry={0.5} />
       <Peak p={[0.35, 0, 0.25]} r={1.0} h={0.3} c="#73B45B" snow={false} seg={8} />
       <Spruce p={[-1.0, 0, -0.3]} s={0.85} />
       <Spruce p={[-0.7, 0, -0.8]} s={0.6} />
@@ -172,6 +175,7 @@ function Vatra() {
   return (
     <group>
       <Island c="#6FA85A" />
+      <Piglet p={[-0.15, 0, 1.15]} s={1.35} ry={1.2} />
       {Array.from({ length: 9 }, (_, i) => {
         const a = (i / 9) * Math.PI * 2;
         return <Rock key={i} a={[0.075]} p={[Math.cos(a) * 0.36, 0.04, Math.sin(a) * 0.36]} c={i % 2 ? '#8D949A' : '#A7ADB2'} />;
@@ -207,6 +211,7 @@ function Compass() {
   return (
     <group>
       <Island c="#86B86A" />
+      <Piglet p={[0.6, 0, 1]} s={1.5} ry={-0.4} />
       <Rock a={[0.5]} p={[0, 0.16, 0]} s={[1.3, 0.55, 1.1]} c="#8D949A" />
       <Spruce p={[-1.1, 0, -0.4]} s={0.7} />
       <Spruce p={[1.1, 0, -0.5]} s={0.6} />
@@ -243,6 +248,7 @@ function Candle() {
   return (
     <group>
       <Island c="#557F4F" soil="#5E4A3A" />
+      <Piglet p={[-0.6, 0, 0.85]} s={1.6} ry={0.4} />
       <Cyl a={[0.5, 0.58, 0.42, 10]} p={[0, 0.21, 0]} c="#8A6240" />
       <Cyl a={[0.44, 0.44, 0.02, 10]} p={[0, 0.43, 0]} c="#D9B48A" />
       <Cyl a={[0.24, 0.24, 0.02, 10]} p={[0, 0.435, 0]} c="#C49A6C" />
@@ -310,6 +316,7 @@ function Moon() {
   return (
     <group>
       <Island c="#2F5D50" soil="#3B3355" />
+      <Piglet p={[-0.1, 0, 1.1]} s={1.5} ry={0.5} />
       <Peak p={[-0.5, 0, -0.3]} r={0.85} h={1.6} c="#55608A" snow="#E8ECFF" />
       <Peak p={[0.45, 0, -0.5]} r={0.65} h={1.2} c="#4A5480" snow="#E8ECFF" ry={0.6} />
       <Peak p={[-0.05, 0, 0.35]} r={0.5} h={0.7} c="#3F4A73" snow={false} ry={0.2} />
@@ -356,6 +363,7 @@ function Cairn() {
   return (
     <group>
       <Island c="#4E7F6A" soil="#4A4266" />
+      <Piglet p={[0.55, 0, 1]} s={1.5} ry={-0.4} />
       {placed.slice(0, 3).map((s, i) => stone(s, i))}
       <group ref={top} position={pivot}>
         {placed.slice(3).map((s, i) => stone(s, i, pivot))}
@@ -379,6 +387,7 @@ function Trembita() {
   return (
     <group>
       <Island c="#5F9A63" soil="#4A4266" />
+      <Piglet p={[0.05, 0, 0.95]} s={1.7} ry={0.4} />
       <Peak p={[0.2, 0, -0.75]} r={0.75} h={0.9} c="#55608A" snow="#E8ECFF" />
       <Spruce p={[-0.5, 0, -1.0]} s={0.9} c="#24564C" />
       <Spruce p={[1.05, 0, -0.5]} s={0.7} c="#24564C" />
@@ -414,6 +423,7 @@ function Rocket() {
   return (
     <group>
       <Island c="#7CC46A" />
+      <Piglet p={[-0.6, 0, 0.95]} s={1.7} ry={0.4} />
       <Cyl a={[0.55, 0.6, 0.08, 12]} p={[0, 0.04, 0]} c="#9AA3A8" />
       <Puffs p={[0, 0.12, 0]} n={7} size={0.17} rise={0.3} spread={0.3} speed={0.3} />
       <group ref={rocket}>
@@ -454,6 +464,7 @@ function Summit() {
   return (
     <group>
       <Island c="#8CC56B" />
+      <Piglet p={[-0.25, 0, 1.25]} s={1.4} ry={0.6} />
       <Peak p={[0, 0, 0]} r={SUMMIT_R} h={SUMMIT_H} seg={7} c="#7F8C96" />
       <Peak p={[0.95, 0, 0.3]} r={0.5} h={0.7} c="#93A892" snow={false} />
       <Flag p={[0, SUMMIT_H - 0.05, 0]} c="#E5484D" pole={0.6} w={0.44} h={0.27} />
@@ -499,6 +510,7 @@ function Megaphone() {
   return (
     <group>
       <Island c="#7CC46A" />
+      <Piglet p={[-0.1, 0, 1]} s={1.7} ry={0.6} />
       <Box a={[1.0, 0.1, 0.7]} p={[-0.25, 0.05, 0.1]} c="#B98D5E" />
       <Kid p={[-0.45, 0.1, 0.15]} s={1.2} c="#2F6FD6" hat="#22313F" />
       <Kid p={[0.75, 0, 0.75]} s={0.85} c="#F2C230" />
