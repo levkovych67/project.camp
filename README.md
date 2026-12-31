@@ -49,4 +49,4 @@ docs               технічна документація
 var                заявки (bookings.json), у git не потрапляє
 ```
 
-Документація — у [docs/00-ohliad.md](docs/00-ohliad.md).
+Документація — у [docs/00-ohliad.md](docs/00-ohliad.md). Сервер, доступ і деплой — у [docs/06-server-i-deploy.md](docs/06-server-i-deploy.md).

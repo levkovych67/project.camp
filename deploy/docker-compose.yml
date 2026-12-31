@@ -1,0 +1,32 @@
+# Продакшн на VPS, тека /opt/project-camp. Змінні — у .env поруч (зразок: deploy/env.example).
+name: project-camp
+
+services:
+  web:
+    image: project-camp:${IMAGE_TAG:?set by release.sh}
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      # Заявки (bookings.json) живуть на сервері й переживають кожен реліз
+      - ./data:/app/var
+    logging: &logs
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+
+  caddy:
+    image: caddy:2.11.7
+    restart: unless-stopped
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logs
+
+volumes:
+  caddy_data:
+  caddy_config:
